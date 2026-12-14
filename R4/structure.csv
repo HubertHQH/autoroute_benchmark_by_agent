@@ -1,0 +1,121 @@
+board,minutes,candidate,preserved,objects,entry_sha
+K01,5,004,True,"{""segment"": 21, ""zone"": 1}",8a7b4faccdcce7ec19422f0baeecc9842eb937a64c3f9587a600a005e3a4f791
+K01,15,006,True,"{""segment"": 21, ""zone"": 1}",a8995fafcfbd8c9c3d0247fc68285ca3eca61aeb475b8c120f5d67634f7c38c1
+K01,30,006,True,"{""segment"": 21, ""zone"": 1}",a8995fafcfbd8c9c3d0247fc68285ca3eca61aeb475b8c120f5d67634f7c38c1
+K01,60,006,True,"{""segment"": 21, ""zone"": 1}",a8995fafcfbd8c9c3d0247fc68285ca3eca61aeb475b8c120f5d67634f7c38c1
+K02,5,002,True,"{""segment"": 201, ""zone"": 2}",ee79a4c748728fa405d21a61559c27cd9c22ad2b8e48d6b8fefd4637a7b041bb
+K02,15,004,True,"{""segment"": 127, ""zone"": 2}",161cc4b454f1af43e9340d74c325ebc4e4ed2273317fc68ed96d8e1f31887802
+K02,30,004,True,"{""segment"": 127, ""zone"": 2}",161cc4b454f1af43e9340d74c325ebc4e4ed2273317fc68ed96d8e1f31887802
+K02,60,004,True,"{""segment"": 127, ""zone"": 2}",161cc4b454f1af43e9340d74c325ebc4e4ed2273317fc68ed96d8e1f31887802
+K03,5,002,True,"{""segment"": 199, ""zone"": 2}",1d359df32121ca27e9e0d1766a50f05a514ab9d5a8078db8c4036225d6ebc269
+K03,15,004,True,"{""segment"": 204, ""zone"": 2}",cfba3cca90ea4be7edccb37f03b2a2b4b563a502ed079345d8474d0d989c53fb
+K03,30,004,True,"{""segment"": 204, ""zone"": 2}",cfba3cca90ea4be7edccb37f03b2a2b4b563a502ed079345d8474d0d989c53fb
+K03,60,004,True,"{""segment"": 204, ""zone"": 2}",cfba3cca90ea4be7edccb37f03b2a2b4b563a502ed079345d8474d0d989c53fb
+K04,5,004,True,"{""segment"": 814, ""via"": 14, ""zone"": 2}",0654799a85e5c08c5d8e7ea9b8e8eec308747ca905d09c41fe90a201cdab668c
+K04,15,006,True,"{""segment"": 709, ""via"": 8, ""zone"": 2}",44a96d3f60c34bd6579e09d81ba079761af53a45c494ed629fbbc42749f05da7
+K04,30,010,True,"{""segment"": 686, ""via"": 5, ""zone"": 2}",3465040f4bed5d52a8172c0dd66c111df5608c74068edb75a20a88c3be8be82f
+K04,60,010,True,"{""segment"": 686, ""via"": 5, ""zone"": 2}",3465040f4bed5d52a8172c0dd66c111df5608c74068edb75a20a88c3be8be82f
+K05,5,003,True,"{""zone"": 4, ""segment"": 874, ""via"": 172}",9ad19faf8fb11887f91a7dec7f1a2268771927ab0763cd44c72b592b8243d45b
+K05,15,009,True,"{""zone"": 5, ""segment"": 587, ""via"": 126}",060ee8fc3366031a6b8434e08619c3d4042f58a06388569ce74333f5ba6be840
+K05,30,009,True,"{""zone"": 5, ""segment"": 587, ""via"": 126}",060ee8fc3366031a6b8434e08619c3d4042f58a06388569ce74333f5ba6be840
+K05,60,009,True,"{""zone"": 5, ""segment"": 587, ""via"": 126}",060ee8fc3366031a6b8434e08619c3d4042f58a06388569ce74333f5ba6be840
+K06,5,003,True,"{""segment"": 1022, ""via"": 94, ""zone"": 2}",294af9f82add6cafa63f5aaa3b4212ca9ed008d42bd9db029020a07a0ebf8892
+K06,15,004,True,"{""segment"": 1219, ""via"": 106, ""zone"": 11}",50e26ece3b063ba3d37cc68247f50e7e9f679cee724e292c337dd1cd6bd5227d
+K06,30,004,True,"{""segment"": 1219, ""via"": 106, ""zone"": 11}",50e26ece3b063ba3d37cc68247f50e7e9f679cee724e292c337dd1cd6bd5227d
+K06,60,004,True,"{""segment"": 1219, ""via"": 106, ""zone"": 11}",50e26ece3b063ba3d37cc68247f50e7e9f679cee724e292c337dd1cd6bd5227d
+K07,5,004,True,"{""segment"": 1288, ""via"": 314, ""zone"": 4}",6ffde180f2acfedb8fcdf73e7a168a32cdedf7d0f6a96cea142f003306561f86
+K07,15,009,True,"{""segment"": 1124, ""via"": 248, ""zone"": 4}",717f59c5c13a36796a519ca8f15acd29f2783de9196c652e6ddf11ad9113ef79
+K07,30,012,True,"{""via"": 246, ""segment"": 1081, ""zone"": 5}",62d6fc3f4603d29f9c544ec3ea0160b053f4691bbb9c07b39a6264613b381766
+K07,60,012,True,"{""via"": 246, ""segment"": 1081, ""zone"": 5}",62d6fc3f4603d29f9c544ec3ea0160b053f4691bbb9c07b39a6264613b381766
+K08,5,002,True,"{""zone"": 2, ""segment"": 1461, ""via"": 354}",1a8499c2baf2101c395acfecaf4671e8701f1ec78a94af3abf8c4b36f5b0f25c
+K08,15,006,True,"{""zone"": 2, ""segment"": 1656, ""via"": 311}",127aedce623555b4b34d2f71c146884962c0359b69bfd5c853f9e74dea728073
+K08,30,008,True,"{""zone"": 2, ""segment"": 1601, ""via"": 299}",f9f79af61f5bc0e66118d9d8ae7eaabaa3bd70a23e9a51ab5693a3a356e4d5cc
+K08,60,008,True,"{""zone"": 2, ""segment"": 1601, ""via"": 299}",f9f79af61f5bc0e66118d9d8ae7eaabaa3bd70a23e9a51ab5693a3a356e4d5cc
+K09,5,005,True,"{""segment"": 950, ""via"": 207, ""zone"": 4}",8fc71d65a072617fe94655f670fcde4aeafa6c69daf1544e78af7e9f7209b0e0
+K09,15,009,True,"{""segment"": 787, ""via"": 167, ""zone"": 4}",18a95baa9fd7a8ce38e9bc33689d840a20cbe2dfc5bffe757db0ef88028e8e60
+K09,30,010,True,"{""segment"": 765, ""via"": 161, ""zone"": 4}",6614ad58de56378b107eb7997dd1bceef278bdbcba106bef7fbe8d0e3dd5ad53
+K09,60,010,True,"{""segment"": 765, ""via"": 161, ""zone"": 4}",6614ad58de56378b107eb7997dd1bceef278bdbcba106bef7fbe8d0e3dd5ad53
+K10,5,008,True,"{""via"": 308, ""segment"": 1347, ""zone"": 2}",4d5431a110cef8ceaa55433958694fb0814c7c68cebe012bcf1e121a9286f5d3
+K10,15,010,True,"{""segment"": 1463, ""via"": 260, ""zone"": 2}",476140bd487fcfe7319db09e380a885e4931ddde9e6181dafb708cf2f11bccbe
+K10,30,013,True,"{""segment"": 1186, ""via"": 226, ""zone"": 2}",7a0c6e8e8eab72592d9d1caaf81478f4f206a051cd17d58f2cb2f310384ba146
+K10,60,013,True,"{""segment"": 1186, ""via"": 226, ""zone"": 2}",7a0c6e8e8eab72592d9d1caaf81478f4f206a051cd17d58f2cb2f310384ba146
+K11,5,003,True,"{""zone"": 4, ""segment"": 1540, ""via"": 295}",9274c25243963cabaaa7f98627448e0547974742f22b818f59f3043623145340
+K11,15,006,True,"{""zone"": 4, ""segment"": 1398, ""via"": 247}",55f8621cec1ebb1555dfd7df61c691eed3904cd61d31764ea7ad6f63f9b8b9c4
+K11,30,013,True,"{""zone"": 4, ""segment"": 1136, ""via"": 227}",06c62f7ae0b46c854c22800e92b34b255453d1e7e96319b300263de1579b214b
+K11,60,013,True,"{""zone"": 4, ""segment"": 1136, ""via"": 227}",06c62f7ae0b46c854c22800e92b34b255453d1e7e96319b300263de1579b214b
+K12,5,002,True,"{""zone"": 2, ""via"": 565, ""segment"": 2567}",bd8552b33ec4bea21f7eefa37e1f534259cee46c2ed44ec906a43920c27ec54c
+K12,15,011,True,"{""zone"": 2, ""via"": 540, ""segment"": 3296}",9431ff6e552bedb789642bad28e48e92b1e5f2584c41ccc2d42e03026b1ee1e2
+K12,30,014,True,"{""zone"": 2, ""via"": 519, ""segment"": 3249}",40f2ac7b70c713eaa10730df22916624560db97baa5fcdd65951168af38c88bc
+K12,60,014,True,"{""zone"": 2, ""via"": 519, ""segment"": 3249}",40f2ac7b70c713eaa10730df22916624560db97baa5fcdd65951168af38c88bc
+K13,5,002,True,"{""zone"": 3, ""segment"": 1787, ""via"": 405}",5f1197b9aae84af41ddec08d60a106baed74f59a28ac37b2cefe8d66ded918af
+K13,15,011,True,"{""zone"": 3, ""segment"": 2719, ""via"": 561}",2b53c33dd4105c1741221a0ab44cc104525ee83c0ae534f16b6aed553dcbeed6
+K13,30,019,True,"{""zone"": 3, ""segment"": 2851, ""via"": 451}",4ff915f3d1292bb0f1d3d9a242ef0b38f6191081a4de8570f081f00dd9ad0fbe
+K13,60,019,True,"{""zone"": 3, ""segment"": 2851, ""via"": 451}",4ff915f3d1292bb0f1d3d9a242ef0b38f6191081a4de8570f081f00dd9ad0fbe
+K14,5,003,True,"{""segment"": 3926, ""via"": 709, ""zone"": 2}",3ea59957adfde3f6433839f3910e5ae03bb62d9a39e477f2341da7468a5d8503
+K14,15,008,True,"{""segment"": 6131, ""via"": 699, ""zone"": 2}",85a8edc8aa9abe90bdfa4b4152d8b68e7ffdd9fef54e4f39cbe98fad0a51d489
+K14,30,015,True,"{""via"": 602, ""segment"": 4658, ""zone"": 2}",e9d1976552874fb0c48369b6c0dde124c40c263cf111da753d2eea58bb85aadf
+K14,60,015,True,"{""via"": 602, ""segment"": 4658, ""zone"": 2}",e9d1976552874fb0c48369b6c0dde124c40c263cf111da753d2eea58bb85aadf
+K15,5,005,True,"{""zone"": 4, ""via"": 890, ""segment"": 6202}",7721cae75b871096708d14a2bc24b17b78b430c44ad5d10877754e492a160693
+K15,15,011,True,"{""zone"": 12, ""via"": 847, ""segment"": 4215}",17d1ff21c80e0e44b31f90b8d367f119aaa0b2916ec1e68ee3de3f871f79745d
+K15,30,015,True,"{""zone"": 12, ""via"": 754, ""segment"": 3523}",ec53bcc6d6877bdc111f6d0971e02ba813ce3828cef3ba76ece6de1615bb2dd0
+K15,60,015,True,"{""zone"": 12, ""via"": 754, ""segment"": 3523}",ec53bcc6d6877bdc111f6d0971e02ba813ce3828cef3ba76ece6de1615bb2dd0
+K16,5,002,True,"{""segment"": 4099, ""via"": 573, ""zone"": 1}",b307c0c60c39e5098068699fb41e841492b63fa14804e6368a289e668ab45962
+K16,15,007,True,"{""segment"": 3628, ""via"": 502, ""zone"": 3}",0adb05d8845d997102248dd5c9dcb473cffc7529aa68dc9d7f0442527287db5d
+K16,30,011,True,"{""segment"": 2799, ""via"": 452, ""zone"": 3}",6d66317b5290ddc3d2db923577f291ba37404dbb8e6e4d7e113770c5eb5ca08e
+K16,60,011,True,"{""segment"": 2799, ""via"": 452, ""zone"": 3}",6d66317b5290ddc3d2db923577f291ba37404dbb8e6e4d7e113770c5eb5ca08e
+K17,5,004,True,"{""via"": 938, ""segment"": 4319, ""zone"": 5}",450b76c1f21f8086bcff15fed21c853cad5db439030c7fb943bd5386b8a2591d
+K17,15,007,True,"{""segment"": 8727, ""via"": 1045, ""zone"": 5}",b241a51c951ba118daf08439351394ed68a890271605349083d59dbfbb88e88b
+K17,30,012,True,"{""via"": 968, ""segment"": 5774, ""zone"": 6}",c491062d5b5d100bc39788c7c82567c8c826e3c92bdec302e48d4fcf3ef552da
+K17,60,012,True,"{""via"": 968, ""segment"": 5774, ""zone"": 6}",c491062d5b5d100bc39788c7c82567c8c826e3c92bdec302e48d4fcf3ef552da
+K18,5,003,True,"{""via"": 676, ""segment"": 3040, ""zone"": 2}",efe25c69ad15e57d3cdad52a868655112813b98da2f7e3903a1efb34e8493c27
+K18,15,009,True,"{""segment"": 2712, ""via"": 466, ""zone"": 11}",9612de144b1288566355b72ea4db82d2ace18a0763e43e6b938fe60b035e111b
+K18,30,014,True,"{""segment"": 3048, ""via"": 417, ""zone"": 21}",a1fe8658398994271fd7005dd135b1d31047ad224055ca5019646b90afc4c092
+K18,60,017,True,"{""via"": 408, ""segment"": 2988, ""zone"": 21}",10ca3adad38a7d7b872708c2a1f1a71e285f48c9da62c3cad111cfff4fa7e8d0
+K19,5,002,True,"{""zone"": 2, ""via"": 798, ""segment"": 4585}",585068d6084f391d776ab2be34d3aba48d2790e5be9382fb253c2fa85ff45902
+K19,15,007,True,"{""zone"": 2, ""segment"": 6817, ""via"": 1157}",f9337cbf43655a38ea002b64eed9ed9a7bf67fd6496d505f9241e69df7f04ca6
+K19,30,010,True,"{""zone"": 2, ""segment"": 5926, ""via"": 1038}",f09c8148073514b2a82b4f1bf65170de00267471fc29ed10231675e48d4e8228
+K19,60,010,True,"{""zone"": 2, ""segment"": 5926, ""via"": 1038}",f09c8148073514b2a82b4f1bf65170de00267471fc29ed10231675e48d4e8228
+K20,5,002,True,"{""segment"": 4413, ""via"": 1012, ""zone"": 1}",741f8a5aab20b86453fd6e471df3cf46b4260cf1ba9c755c8e6ad1316632e3e0
+K20,15,006,True,"{""segment"": 8952, ""via"": 1315, ""zone"": 2}",d066c3b9b06987eb34fdf077f1efb49a5ab8852a02a92d8efccc89b14e9eb44b
+K20,30,013,True,"{""segment"": 7476, ""via"": 1351, ""zone"": 2}",bbfd1c7bc121b08e6d992ea403a86354b344cfb0c16584aa08a78c60ffd76806
+K20,60,019,True,"{""via"": 1265, ""segment"": 7701, ""zone"": 2}",a8ed8f5737fd141899390ae205937d0f40a7c734caf632626768205d1d4127ff
+K21,5,003,True,"{""zone"": 4, ""segment"": 4442, ""via"": 981}",66f6d2a9a926f0c3b151da6a7f50b51ab5bbcd112339be12a64a06dacb829bf3
+K21,15,003,True,"{""zone"": 4, ""segment"": 4442, ""via"": 981}",66f6d2a9a926f0c3b151da6a7f50b51ab5bbcd112339be12a64a06dacb829bf3
+K21,30,009,True,"{""zone"": 9, ""via"": 1120, ""segment"": 5701}",41b615dbf22bee79800be874e4785240beb6d52fca155a2897ae05b663dd3782
+K21,60,010,True,"{""zone"": 9, ""via"": 1100, ""segment"": 5570}",615684e80121e7814d0617fa55ee7fa20b03d1081fb5327d19d923ad56ea5e48
+K22,5,003,True,"{""segment"": 3714, ""via"": 1135, ""zone"": 5}",ace2b6c9c011fc5fb88f01f988291e84ac9b8dfc8ac1b001bc63803f90c9eb59
+K22,15,007,True,"{""segment"": 7821, ""via"": 1471, ""zone"": 6}",d57ef966c2d1f7d7ef4f52b2c4298e77006ffbfc39de71c9053cf6d0195f971a
+K22,30,012,True,"{""segment"": 6730, ""via"": 1341, ""zone"": 14}",e0407710d8551022b72815b1d97d9719d1f12450a7aa3ed49a83a9abdbbdfd67
+K22,60,013,True,"{""segment"": 6717, ""via"": 1333, ""zone"": 14}",74829cc3c79cb9c0e7cb3b8a48f5c4ea5c0c361dac31c26d6d8bc9a05f6bc2fe
+K23,5,002,True,"{""zone"": 4, ""segment"": 5296, ""via"": 1023}",975ee03b42f253158b99d72a5c35e857aca87a61ba61f3c17fb3d00363868d76
+K23,15,005,True,"{""zone"": 4, ""segment"": 9460, ""via"": 1268}",c9432720bc0b057c48a3db905c9fbe6200f4e8386e9ac7eeb6a44cabbb22e492
+K23,30,011,True,"{""zone"": 4, ""segment"": 8605, ""via"": 1521}",f0a07761759793112281a8512b49676474f965b7de6512b0a606400a9d5d0472
+K23,60,014,True,"{""zone"": 9, ""segment"": 7662, ""via"": 1378}",fb24a1ae20fa916a690197d1ebb41469f21857d5ad9f30e018c6f19d4523b343
+K24,5,001,True,"{""segment"": 1945, ""via"": 697, ""zone"": 6}",2c9f068869cee7e90f4e7b58759bb91b2da65633614748ac5ee22aa1b5222799
+K24,15,006,True,"{""segment"": 9836, ""via"": 1649, ""zone"": 6}",b788a3dac107842157980771e43cd58da2cf155304547a8f889ba80dd1b5ac0d
+K24,30,011,True,"{""segment"": 9236, ""via"": 1592, ""zone"": 10}",a4684de0186c996317bab339c40695542f441494aec7c03d4005efc90d305e0c
+K24,60,012,True,"{""segment"": 8932, ""via"": 1566, ""zone"": 10}",4320812ae07d282085bf2655fde406d2e420a5029bc4847cfaaff0af64d795f3
+K25,5,004,True,"{""zone"": 2, ""segment"": 7530, ""via"": 1318}",bc5c2c6612f4b4aa53a4ada423dd34a83d418c10eee0f9bf9d7f13fdf86385b2
+K25,15,009,True,"{""zone"": 2, ""segment"": 12220, ""via"": 1636}",6b43a08daed8cafa1a11dac348c5cca1fbc4a0b84cb0d1f6f03c8d1b1f4a0204
+K25,30,016,True,"{""zone"": 2, ""segment"": 7335, ""via"": 1376}",95bbba1ba8e153e7b0c0c3f40e69396f2011c88493f6d47629e0f10c60b5fde5
+K25,60,018,True,"{""zone"": 2, ""segment"": 7378, ""via"": 1353}",3637fc5a2a33aebbd30821dcad7bc68db49b71ab43ea02ef2c99bd7ed9a79bed
+K26,5,003,True,"{""segment"": 6197, ""via"": 1645, ""zone"": 4}",88dcaf70149229d393cb3883edf313ce524adb7750e83201adf5fa93f4e0f7e0
+K26,15,005,True,"{""segment"": 11025, ""via"": 1781, ""zone"": 9}",0fdd4e24a80bcdf0992f6d1934f0b2d408e04cfc032ac6bce5c8a0100735a8e9
+K26,30,012,True,"{""segment"": 10266, ""via"": 1820, ""zone"": 9}",d5e2a1024bb79f85e82520a4cd36b4e3a2400b5cf062925e3718e693998b47f9
+K26,60,014,True,"{""segment"": 7868, ""via"": 1768, ""zone"": 9}",abd026010a0abd992465f9d85c138b8abbdc3367abc97987e731b9a6936da7be
+K27,5,004,True,"{""segment"": 2071, ""via"": 1195, ""zone"": 7}",bd271026af2b7921f5a639e18ceee28b1e6c30e716f7ccc5024a68172c1456e4
+K27,15,006,True,"{""segment"": 9642, ""via"": 2111, ""zone"": 7}",ffb09f9665909c22a3e5fb4bb7fb75c77ba2571f3b1eee882d79783d31cc96e1
+K27,30,012,True,"{""via"": 2036, ""segment"": 9012, ""zone"": 7}",5d033accfa49832debd65fd04a5406c00ee09dca8ace3c23cbcd9be9663165a7
+K27,60,012,True,"{""via"": 2036, ""segment"": 9012, ""zone"": 7}",5d033accfa49832debd65fd04a5406c00ee09dca8ace3c23cbcd9be9663165a7
+K28,5,003,True,"{""zone"": 2, ""via"": 1826, ""segment"": 19166}",f3dbf901386114d50658709de0fc835c0623a84dddc338e7c2ad23741970f589
+K28,15,007,True,"{""zone"": 2, ""via"": 2249, ""segment"": 18658}",0499982d06574b5c68ed3895f70a7900ac920e031635f7819704ee0f4fbbb379
+K28,30,010,True,"{""zone"": 2, ""via"": 1940, ""segment"": 11430}",3fca8b57b8023549ac0056912fb1dbdd8af171911bca432a7608bf3e01c4e8f9
+K28,60,010,True,"{""zone"": 2, ""via"": 1940, ""segment"": 11430}",3fca8b57b8023549ac0056912fb1dbdd8af171911bca432a7608bf3e01c4e8f9
+K29,5,004,True,"{""segment"": 22908, ""via"": 3851}",4356852f683c8ad6e2e49f24b595ca2646566f1ea9ff00eb603af7e2579142f6
+K29,15,008,True,"{""segment"": 15529, ""via"": 1578}",0cad4e70baa15719e6a75b647cc43d6c16411243dede56c1f6fd22fd09ca9f25
+K29,30,014,True,"{""segment"": 14764, ""via"": 1193, ""zone"": 2}",499a5696d72f1974dae7759ee5967106903f7b3443a2b2e9a717a4c92a30683c
+K29,60,014,True,"{""segment"": 14764, ""via"": 1193, ""zone"": 2}",499a5696d72f1974dae7759ee5967106903f7b3443a2b2e9a717a4c92a30683c
+K30,5,002,True,"{""zone"": 2, ""via"": 3453, ""segment"": 21591}",24a7f9b32de1996eac2348d4d3dae2d3b3f20e93ed856c08f024a7e3dd565b5e
+K30,15,004,True,"{""zone"": 2, ""segment"": 30138, ""via"": 4517}",0dd5fbb5c8ebdf178acac2869709aec5c0c6da34951cba0b13edacb02600452c
+K30,30,011,True,"{""zone"": 2, ""via"": 3145, ""segment"": 15759}",09532b9417f538a9ae750ca947977c2f2a7ea5b1b8e97e28a4fcfa84f9a52351
+K30,60,024,True,"{""zone"": 2, ""via"": 2523, ""segment"": 13937}",5e5861610a5f22ba46e827416e4b0aa0ace19954becd321a113ab86e6e898836

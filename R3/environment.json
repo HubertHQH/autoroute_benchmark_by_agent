@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-12T20:28:55.207812+08:00",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel Core i5-13500H",
+  "logical_cores": 16,
+  "ram_bytes": 16876888064,
+  "kicad": "10.0.7",
+  "files": {
+    "engine/build.cmd": "fc9bbe8e40095978464ec252ba25c000b720164e750adba3ec12588b8089d8e4",
+    "engine/deep.cpp": "b72742fae7659dfed622192efb14dd597a3a9135890f0f03210f79b4ea9cba3f",
+    "engine/deep.exe": "2e0347cb2d9d0e4bce11d72b54c1596247fc243ef8cadb776fe76b63ab7df866",
+    "engine/emit.py": "45a5de354dbe31a0de8689a672e9256e857d1bb448681b8d8d36250319b9aa7f",
+    "engine/extended.cpp": "3d4731535a1cc6f4549f5d58c52e160d4e8d1869d456a0051b17fa73138f8429",
+    "engine/extended.exe": "9fbcdd0d481b0453ddc1e74e17b66959468cdbdd883d9ac2d1f3219e37a64af6",
+    "engine/fast.cpp": "9585bde561029bf7b50ba76ce364d3f7f2bc80401394e0b77a3e23e26408d249",
+    "engine/fast.exe": "dbb0bf036d52901e75ddeec71c4bb4b5f23d2410da0efdc4f59a038074d1af9c",
+    "engine/geometry.py": "a612709a7cd7e4109c89b8373d1e943780b94f25fc41f0b04598ddcad36a13ef",
+    "engine/io_board.py": "8714245d11cffd4596822820df765a9afef3889c9c37c22dddeb759903d572bd",
+    "engine/legacy.py": "070e6f3018991d0d9db2e01194ea167a244c9744cd20e3464a4cc15c4804e963",
+    "engine/negotiate.cpp": "2f035c4edd7bdf99393efe5f89f561e4f64b6761251975b2e3e8017ebd5fc438",
+    "engine/negotiate.exe": "b7648b78925623692a92a4913b854bdeb683c56d1d2f4257d3e28376b3061573",
+    "engine/prepare.py": "ff5c4a3a2dc6ede61064558fcac8d1681abd5d4b2f878177e1e74d33c559b9a1",
+    "engine/score.py": "eb7247d6037b36707c2b4eace641a6d924270b1ef08025e8f372c0d59240291f",
+    "engine/setup_rules.py": "720c6f6117d1f953a76c7f0e491cbdb9777939cb84ebd2ca4f00c86c3d6ac523",
+    "engine/worker.py": "121b80f477bac7b8b20e8a19e1966c2bbf86eb3d5fb6cb708a6128d5d3adcadb",
+    "index.json": "062c126897803e1db457cf94040272b8c32e1dd25fd204fd900c96519f38a231",
+    "prep_cases.py": "9b02f6828d7c03d8749cc68f872a74d1caba0035dd9e6e23fbb54a852dc8af8b",
+    "PROTOCOL.md": "ecb50092325c54882fea3c723fa1430e5ce8142be4ac8cca11a92097bf765edb",
+    "supervisor.py": "2125f21d1d881d2fa429f958d7ad173a7beaf27be7af1671c357b4d2a3d78bcd"
+  },
+  "runtime_binary_sha256": [
+    {
+      "program": "python.exe",
+      "sha256": "467014615a5255aca450ae88100dd2caf887da87657f00e3c2171ec44a685aec"
+    },
+    {
+      "program": "python.exe",
+      "sha256": "413944f7ec8db438c5a0ac285707440997fc30c2098d91b7d4dc22a8ba05188a"
+    },
+    {
+      "program": "kicad-cli.exe",
+      "sha256": "d531872fa1ec906e7180749c022e87d3c219963fde51c1f90d4eef689dcd8fd7"
+    }
+  ],
+  "original_freeze_sha256": "bae0bad88638c753aa3f195be94eb41f8a91059a49ef077a1e5a194c737f9ecd"
+}

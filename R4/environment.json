@@ -1,0 +1,70 @@
+{
+  "when": "2026-12-12T23:01:19.336404+08:00",
+  "files": {
+    "index.json": "d9d60550858690f19c22c1bee8d767ef3d821f737e6167ba3ba5d0f4d6e4b7d7",
+    "PROMPT.txt": "22ce0fd0330be5b474f1994cd3c2e78ea6a1b3d385f4a69dba6ee4372ce35fa8",
+    "PROTOCOL.md": "816cc8b8220d1bc372e6e7c61818cea8b5d0a2049c0025d2203215dc0521f5c1",
+    "manager/control.py": "9abff170f7d812c5acaa48bc872aec01aacdf5a00aef65830a4079765c50482e",
+    "manager/judge.py": "93875f276e971ab9ec0a4cda527e07e18b2914251b382814894c7736f14a7702",
+    "manager/launch.py": "3e7961218e51fba2e583b8815d37d05ea121d085967cd4229675b3f60b390451",
+    "manager/measure.py": "3715a0d174843c71719ae3e78cffafc8608c9b18349ff4fe872f4284f82eb5b3",
+    "manager/stage.py": "37018e4a205dd0c826ea9c1d9a94542b2b6212c1d9faef5d99be62689477c2ae"
+  },
+  "cli": "codex-cli 0.177.1",
+  "kicad": "10.0.7",
+  "model": "gpt-6.3-astra",
+  "reasoning": "high",
+  "cli_arguments": [
+    "exec",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--ephemeral",
+    "--json",
+    "--skip-git-repo-check",
+    "--ignore-user-config",
+    "-s",
+    "workspace-write",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "windows.sandbox=\"unelevated\"",
+    "--disable",
+    "apps",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "memories",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "multi_agent_v2",
+    "--disable",
+    "plugins",
+    "--enable",
+    "skip_host_skill_discovery",
+    "-"
+  ],
+  "original_digest": "d39156be791146d374925b5f721a8ef1611f29d08c48e474cd0748471c258908",
+  "binary_hashes": [
+    {
+      "program": "codex.EXE",
+      "sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef"
+    },
+    {
+      "program": "kicad-cli.exe",
+      "sha256": "d531872fa1ec906e7180749c022e87d3c219963fde51c1f90d4eef689dcd8fd7"
+    },
+    {
+      "program": "python.exe",
+      "sha256": "413944f7ec8db438c5a0ac285707440997fc30c2098d91b7d4dc22a8ba05188a"
+    },
+    {
+      "program": "python.exe",
+      "sha256": "467014615a5255aca450ae88100dd2caf887da87657f00e3c2171ec44a685aec"
+    }
+  ]
+}
