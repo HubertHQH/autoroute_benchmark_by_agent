@@ -1,0 +1,2278 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {
+        "apply_defaults_to_fp_barcodes": false,
+        "apply_defaults_to_fp_dimensions": false,
+        "apply_defaults_to_fp_fields": false,
+        "apply_defaults_to_fp_shapes": false,
+        "apply_defaults_to_fp_text": false,
+        "board_outline_line_width": 0.254,
+        "copper_line_width": 0.254,
+        "copper_text_italic": false,
+        "copper_text_size_h": 1.5,
+        "copper_text_size_v": 1.5,
+        "copper_text_thickness": 0.3,
+        "copper_text_upright": false,
+        "courtyard_line_width": 0.05,
+        "dimension_precision": 4,
+        "dimension_units": 3,
+        "dimensions": {
+          "arrow_length": 1270000,
+          "extension_offset": 500000,
+          "keep_text_aligned": true,
+          "suppress_zeroes": true,
+          "text_position": 0,
+          "units_format": 0
+        },
+        "fab_line_width": 0.1,
+        "fab_text_italic": false,
+        "fab_text_size_h": 1.0,
+        "fab_text_size_v": 1.0,
+        "fab_text_thickness": 0.15,
+        "fab_text_upright": false,
+        "other_line_width": 0.1,
+        "other_text_italic": false,
+        "other_text_size_h": 1.0,
+        "other_text_size_v": 1.0,
+        "other_text_thickness": 0.15,
+        "other_text_upright": false,
+        "pads": {
+          "drill": 2.8,
+          "height": 6.0,
+          "width": 6.0
+        },
+        "silk_line_width": 0.15,
+        "silk_text_italic": false,
+        "silk_text_size_h": 1.0,
+        "silk_text_size_v": 1.0,
+        "silk_text_thickness": 0.15,
+        "silk_text_upright": false,
+        "zones": {
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.127,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 1,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
+        }
+      },
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "meta": {
+        "filename": "board_design_settings.json",
+        "version": 2
+      },
+      "rule_severities": {
+        "annular_width": "error",
+        "clearance": "error",
+        "connection_width": "warning",
+        "copper_edge_clearance": "error",
+        "copper_sliver": "warning",
+        "courtyards_overlap": "error",
+        "creepage": "error",
+        "diff_pair_gap_out_of_range": "error",
+        "diff_pair_uncoupled_length_too_long": "error",
+        "drill_out_of_range": "error",
+        "duplicate_footprints": "warning",
+        "extra_footprint": "warning",
+        "footprint": "error",
+        "footprint_filters_mismatch": "ignore",
+        "footprint_symbol_field_mismatch": "warning",
+        "footprint_symbol_mismatch": "warning",
+        "footprint_type_mismatch": "ignore",
+        "hole_clearance": "error",
+        "hole_to_hole": "warning",
+        "holes_co_located": "warning",
+        "invalid_outline": "error",
+        "isolated_copper": "warning",
+        "item_on_disabled_layer": "error",
+        "items_not_allowed": "error",
+        "length_out_of_range": "error",
+        "lib_footprint_issues": "warning",
+        "lib_footprint_mismatch": "warning",
+        "malformed_courtyard": "error",
+        "microvia_drill_out_of_range": "error",
+        "mirrored_text_on_front_layer": "warning",
+        "missing_courtyard": "ignore",
+        "missing_footprint": "warning",
+        "missing_tuning_profile": "warning",
+        "net_conflict": "warning",
+        "nonmirrored_text_on_back_layer": "warning",
+        "npth_inside_courtyard": "error",
+        "padstack": "warning",
+        "pth_inside_courtyard": "error",
+        "shorting_items": "error",
+        "silk_edge_clearance": "warning",
+        "silk_over_copper": "warning",
+        "silk_overlap": "warning",
+        "skew_out_of_range": "error",
+        "solder_mask_bridge": "error",
+        "starved_thermal": "error",
+        "text_height": "warning",
+        "text_on_edge_cuts": "error",
+        "text_thickness": "warning",
+        "through_hole_pad_without_hole": "error",
+        "too_many_vias": "error",
+        "track_angle": "error",
+        "track_dangling": "warning",
+        "track_not_centered_on_via": "ignore",
+        "track_on_post_machined_layer": "error",
+        "track_segment_length": "error",
+        "track_width": "error",
+        "tracks_crossing": "error",
+        "tuning_profile_track_geometries": "ignore",
+        "unconnected_items": "error",
+        "unresolved_variable": "error",
+        "via_dangling": "warning",
+        "zones_intersect": "error"
+      },
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.0,
+        "min_connection": 0.0,
+        "min_copper_edge_clearance": 0.5,
+        "min_groove_width": 0.0,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_microvia_diameter": 0.0,
+        "min_microvia_drill": 0.0,
+        "min_resolved_spokes": 2,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.08,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.09652,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.327,
+        "solder_mask_to_copper_clearance": 0.0,
+        "use_height_for_length_calcs": true
+      },
+      "teardrop_options": [
+        {
+          "td_onpthpad": true,
+          "td_onroundshapesonly": false,
+          "td_onsmdpad": true,
+          "td_ontrackend": false,
+          "td_onvia": true
+        }
+      ],
+      "teardrop_parameters": [
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_enabled": false,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_round_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_enabled": false,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_rect_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_enabled": false,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_track_end",
+          "td_width_to_size_filter_ratio": 0.9
+        }
+      ],
+      "track_widths": [
+        0.0,
+        0.10668,
+        0.2032,
+        0.254,
+        0.4064,
+        0.508,
+        0.762,
+        1.016,
+        1.524
+      ],
+      "tuning_pattern_settings": {
+        "diff_pair_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 1.0
+        },
+        "diff_pair_skew_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        },
+        "single_track_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        }
+      },
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.4064,
+          "drill": 0.254
+        },
+        {
+          "diameter": 0.45,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.4
+        },
+        {
+          "diameter": 0.75,
+          "drill": 0.5
+        },
+        {
+          "diameter": 0.9,
+          "drill": 0.6
+        }
+      ],
+      "zones_allow_external_fillets": false
+    },
+    "ipc2581": {
+      "bom_rev": "",
+      "dist": "",
+      "distpn": "",
+      "internal_id": "",
+      "mfg": "",
+      "mpn": "",
+      "sch_revision": ""
+    },
+    "layer_pairs": [],
+    "layer_presets": [],
+    "viewports": []
+  },
+  "boards": [],
+  "component_class_settings": {
+    "assignments": [],
+    "meta": {
+      "version": 0
+    },
+    "sheet_component_classes": {
+      "enabled": false
+    }
+  },
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "TERES_PCB1-A64-MAIN_Rev.C.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 3.0,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.127,
+        "tuning_profile": "",
+        "via_diameter": 0.327,
+        "via_drill": 0.2,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "net_colors": {},
+    "netclass_assignments": {},
+    "netclass_patterns": [
+      {
+        "netclass": "Default",
+        "pattern": "#DEBUGSELECT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "+1.5V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "+1V8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "+3.0VA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "+3.3VD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/FC_MIC_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/FC_MIC_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/HBIAS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/HP-DET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/HPOUTL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/HPOUTR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/HS-MIC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/HUSB2-D+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/HUSB2-D-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/MBIAS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/MICIN1_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/MICIN1_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/MICIN2+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/MICIN2-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/MICIN2_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/MICIN2_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC0-CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC0-CMD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC0-D0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC0-D1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC0-D2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC0-D3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC0-DET#"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-CMD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-D7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SDC2-RST"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SPKR_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/NAND Flash , eMMC, T-Card and Audio/SPKR_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/AXP_USB+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/AXP_USB-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/DC5SET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/HS_DAT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/HS_STR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/JTAGSEL0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PB7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE16"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE17"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/Power Supply, Extensions and MiPi-DSI/PE9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/R_S0SCK_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/R_S0SCK_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SA9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SBA0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SBA1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SBA2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SCAS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SCKE0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SCKE1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SCK_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SCK_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SCS0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SCS1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ16"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ17"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ18"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ19"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ20"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ21"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ22"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ23"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ24"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ25"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ26"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ27"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ28"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ29"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ30"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ31"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQ9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQM0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQM1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQM2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQM3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS0_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS0_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS1_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS1_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS2_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS2_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS3_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SDQS3_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SODT0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SODT1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SRAS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SRST"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SVREF"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/S0SWE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/AP-WAKE-BT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-PCM-CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-PCM-DIN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-PCM-DOUT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-PCM-SYNC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-RST-N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-UART-CTS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-UART-RX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-UART-TX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/BT-WAKE-AP"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HCEC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HHPD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HSCL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HSDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTX0_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTX0_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTX1_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTX1_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTX2_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTX2_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTXC_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HTXC_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB1-D+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB1-D-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB1-D_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB1-D_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB4-D+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB4-D-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB4-D_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/HUSB4-D_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/USB0-VBUSDET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/USB1-DRV"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/USB1-D_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/USB1-D_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-PMU-EN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-SDIO-CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-SDIO-CMD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-SDIO-D0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-SDIO-D1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-SDIO-D2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-SDIO-D3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/USB&HDMI,WiFi&BT,Ethernet,LCD/WL-WAKE-AP"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/VREF0_DDR3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/1.2V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/2.5V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/A1.2V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/A2.5V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/BKLT_ON"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/BKLT_PWM"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_AUX+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_AUX-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_AUX_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_AUX_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_HPD_CON"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE0+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE0-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE0_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE0_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE1+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE1-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE1_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/EDP_LANE1_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/HUSB3+"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/HUSB3-"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDB2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDB3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDB4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDB5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDB6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDB7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDCL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDDE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDG2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDG3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDG4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDG5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDG6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDG7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDHS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDR2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDR3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDR4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDR5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDR6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDR7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/LCDVS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/VDC18V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/eDP_AGND"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/eDP LCD/eDP_RESET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "1.1V_CPUS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "1.1V_CPUX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "1.1V_SYS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "1.2V_HSIC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "3.0V_RTC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "AP-CK32KO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "AP-NMI#"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "AP-RESET#"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "FC_HPDET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "FC_HPOUTFB"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "FC_HPOUTL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "FC_HPOUTR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "GNDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HUSB2-D_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HUSB2-D_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HUSB3-D_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HUSB3-D_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "IC-CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "IC-CS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "IC-MISO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "IC-MOSI"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "IPS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "KEYADC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "LED_CAPS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "LED_NUML"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "LIDSW"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "LINEINL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "LINEINR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "LINEOUTL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "LINEOUTR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(ANT1-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C100-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C102-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C105-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C105-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C113-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C118-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C125-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C135-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C141-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C149-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C151-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C165-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C172-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C174-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C181-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C182-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C183-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C184-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C185-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C186-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C187-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C188-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C192-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C193-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C194-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C196-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C198-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C199-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C200-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C200-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C201-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C213-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C35-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C37-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C51-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C54-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C55-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C57-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C57-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C59-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C61-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C61-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C64-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C65-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C66-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C71-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C72-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C74-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C75-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C76-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C87-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C88-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C94-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C98-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(C99-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(CHGLED1-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(CON1-Pad18)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(CON1-Pad31)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(CON1-Pad33)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(CON2-Pad3)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(D2-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(D3-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(D4-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(FET1-Pad3)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(FUSE1-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(HDMI1-Pad17)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(HDMI1-Pad19)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(L14-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(L15-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(L17-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(L18-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(L19-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(L20-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(L9-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(LED1-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(LED2-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(PWRLED1-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R10-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R107-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R112-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R114-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R13-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R14-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R19-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R22-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R37-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R38-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R41-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R42-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R43-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R44-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R45-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R48-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R49-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R54-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R57-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R60-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R68-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R7-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R80-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R82-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R83-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R86-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R89-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R9-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R96-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(R98-Pad1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(SPK1-Pad2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(T1-Pad3)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadA13)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadB13)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadC14)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadD14)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadE16)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadF16)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadF17)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadL22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadL23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadM22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadN22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadN23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadP22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadP23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadR22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadT22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U1-PadT23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad10)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad11)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad21)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad29)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad3)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad30)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad32)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad35)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad37)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad38)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad39)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad4)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad40)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad5)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U11-Pad8)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U12-Pad19)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U12-Pad20)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U12-Pad21)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U12-Pad22)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U13-Pad6)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U14-Pad23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U14-Pad24)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U16-Pad6)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadA8)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadA9)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadB2)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadB5)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadB8)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadC8)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadC9)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadD8)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadD9)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadE1)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(U17-PadJ5)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad23)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad24)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad25)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad26)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad27)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad28)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad29)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "Net-(eDP1-Pad30)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PA-ENABLE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PH10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PH11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PH4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PH5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PH7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PH8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PL10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PL11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PMU-SCK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PMU-SDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PWR-BUT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "TWI0-SCK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "TWI0-SDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "TWI1-SCK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "TWI1-SDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "T_BAT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "UART0RX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "UART0TX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "USB0-DRV"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "USB0-D_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "USB0-D_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "USB0-ID"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "USB5V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "USB5VOTG"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "VCC-PE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "VCC-PL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "VDDFB-CPUX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "eDP_1.2V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "eDP_2.5V"
+      }
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {
+      "idf": "",
+      "netlist": "",
+      "plot": "",
+      "specctra_dsn": "",
+      "step": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "bus_aliases": {},
+    "drawing": {
+      "default_text_size": 60,
+      "label_size_ratio": 0.25,
+      "pin_symbol_size": 0,
+      "text_offset_ratio": 0.08
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "net_format_name": "Pcbnew",
+    "page_layout_descr_file": "",
+    "plot_directory": "../../../../DOCs/0topublish/",
+    "spice_adjust_passive_values": false,
+    "subpart_first_id": 65,
+    "subpart_id_separator": 0,
+    "top_level_sheets": [
+      {
+        "filename": "TERES_PCB1-A64-MAIN_Rev.C.kicad_sch",
+        "name": "TERES_PCB1-A64-MAIN_Rev.C",
+        "uuid": "00000000-0000-0000-0000-000000000000"
+      }
+    ]
+  },
+  "sheets": [],
+  "text_variables": {},
+  "tuning_profiles": {
+    "meta": {
+      "version": 0
+    },
+    "tuning_profiles_impedance_geometric": []
+  }
+}
