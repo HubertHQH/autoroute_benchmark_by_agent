@@ -1,0 +1,11 @@
+from pathlib import Path
+p=Path('setup3.h').read_text().replace('107.+','107.0355+').replace('46.+','45.9605+').replace('-107)*','-107.0355)*').replace('-46)*','-45.9605)*').replace('.045+o.gap+.0044','.0375+o.gap+.0046').replace('fixed3.txt','fixed4.txt')
+Path('setup4.h').write_text(p)
+p=Path('v3.cpp').read_text().replace('setup3.h','setup4.h').replace('bidir.h','bi4.h').replace('run3.log','run4.log').replace('pathsb','pathsc').replace(',net,.09,true',',net,.075,true').replace('job.n,.09,false','job.n,.075,false')
+p=p.replace('d?5:22','d?4:15').replace('d?16:85','d?12:56')
+Path('v4.cpp').write_text(p)
+p=Path('bidir.h').read_text().replace('48000,1.35','80000,1.19').replace('420,55+iteration*12','315,33+iteration*6')
+p=p.replace('cost[i];','cost[i];')
+Path('bi4.h').write_text(p)
+p=Path('finalize.cpp').read_text().replace('v3.cpp','v4.cpp').replace('fixed3','fixed4').replace('finalize.log','final4.log').replace('job.n,.09,false','job.n,.075,false')
+Path('final4.cpp').write_text(p)

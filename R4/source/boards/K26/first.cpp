@@ -1,0 +1,122 @@
+#include <algorithm>
+#include <cmath>
+#include <vector>
+#include <array>
+#include <tuple>
+#include <string>
+#include <sstream>
+#include <fstream>
+#include <iostream>
+#include <map>
+using namespace std;
+struct Point{
+ double x,y;
+ Point operator+(Point b)const{return {x+b.x,y+b.y};}
+ Point operator-(Point b)const{return {x-b.x,y-b.y};}
+ Point operator*(double b)const{return {x*b,y*b};}
+ double sq()const{return x*x+y*y;}
+ double len()const{return sqrt(sq());}
+};
+struct Ob{
+ Point p; double a,b,r; int n,l; double gap; int kind;
+ bool intersect(Point q,double d)const{
+ double x=max(0.,abs(q.x-p.x)-a),y=max(0.,abs(q.y-p.y)-b);
+ return x*x+y*y<(r+d)*(r+d);
+ }
+};
+vector<Ob> cells[300][160],pads;
+map<int,vector<int>> nets;
+ofstream out;
+void add(Ob o){
+ for(int x=int(o.p.x-o.a-o.r-.62);x<=int(o.p.x+o.a+o.r+.62);x++)
+ for(int y=int(o.p.y-o.b-o.r-.62);y<=int(o.p.y+o.b+o.r+.62);y++)
+ if(x>=0&&y>=0&&x<300&&y<160)cells[x][y].push_back(o);
+}
+bool ok(Point p,double r,int n,int l,bool via=false){
+ if(p.x<107.2+r||p.x>259.68-r||p.y<46.2+r||p.y>135.8-r)return false;
+ for(auto &o:cells[int(p.x)][int(p.y)]){
+ if(!(o.l&l))continue;
+ if(o.n==n){
+ if(!via||o.kind==2)continue;
+ if(o.intersect(p,r+(o.kind==1?.03:.055)))return false;
+ }else if(o.intersect(p,r+o.gap))return false;
+ }
+ return true;
+}
+bool seg(Point a,Point b,int n,int l,double w,bool commit=false){
+ int k=max(1,int(ceil((b-a).len()/.06)));
+ for(int j=0;j<=k;j++){
+ Point q=a+(b-a)*(double(j)/k);
+ if(commit)add({q,0,0,w/2,n,l,.106,2});
+ else if(!ok(q,w/2+.004,n,l))return false;
+ }
+ if(commit&&(b-a).len()>1e-6)out<<n<<" "<<l<<" "<<a.x<<" "<<a.y<<" "<<b.x<<" "<<b.y<<" "<<w<<"\n";
+ return true;
+}
+void putvia(Point q,int n){
+ add({q,0,0,.225,n,4095,.103,1});
+ out<<n<<" 0 "<<q.x<<" "<<q.y<<" "<<q.x<<" "<<q.y<<" 0.45\n";
+}
+void init(){
+ ifstream in("pads");
+ string s;
+ while(getline(in,s)){
+ istringstream ss(s);
+ int n,l,sh;double x,y,u,v,X,Y,t,d,e;string ref;
+ ss>>n>>x>>y>>u>>v>>X>>Y>>sh>>t>>d>>e>>l>>ref;
+ double a=(X-u)/2,b=(Y-v)/2,r=(sh==0||sh==2)?min(a,b):0;
+ if(!l) continue;
+ Ob o={{(u+X)/2,(v+Y)/2},a-r,b-r,r,n,l==3?4095:l,(n==0?.505:.103),0};
+ if(d>0&&n==0)o.gap=.18;
+ if(n)nets[n].push_back(int(pads.size()));
+ pads.push_back(o);add(o);
+ }
+}
+bool plane(int n){return n==9||n==77||n==143;}
+int pa[5000];
+int root(int i){return pa[i]==i?i:pa[i]=root(pa[i]);}
+int main(){
+ out.open("first.txt");out.precision(10);init();
+ vector<tuple<double,int,int>> pairs;
+ for(auto &[n,v]:nets)for(int i:v){
+ pa[i]=i;
+ for(int j:v)if(j<i){
+ double d=(pads[i].p-pads[j].p).len();
+ if(d<(plane(n)?1.14:6.))pairs.emplace_back(d,i,j);
+ }}
+ sort(pairs.begin(),pairs.end());int cnt=0;
+ for(auto [d,i,j]:pairs){
+ if(root(i)==root(j))continue;
+ Ob a=pads[i],b=pads[j];int l=a.l&b.l;
+ if(!(l&3))continue;
+ l=l&1?1:2;
+ double w=plane(a.n)?.19:.12;
+ Point p=a.p,q=b.p,h=q-p;double z=min(abs(h.x),abs(h.y));
+ Point t={copysign(z,h.x),copysign(z,h.y)};
+ for(Point m:{p+t,q-t}){
+ if(seg(p,m,a.n,l,w)&&seg(m,q,a.n,l,w)){
+ seg(p,m,a.n,l,w,true);seg(m,q,a.n,l,w,true);
+ pa[root(i)]=root(j);cnt++;break;
+ }
+ }
+ }
+ cerr<<"shorts "<<cnt<<endl;
+ vector<Point> delta;
+ for(int i=-18;i<=18;i++)for(int j=-18;j<=18;j++)if(i*i+j*j>=25&&i*i+j*j<=324)delta.push_back({i*.1,j*.1});
+ sort(delta.begin(),delta.end(),[](Point a,Point b){auto cost=[](Point a){return a.len()+((a.x*a.y==0||abs(a.x)==abs(a.y))?0.:.18);};return cost(a)<cost(b);});
+ bool done[5000]={};
+ for(int n:{9,143,77})for(int i:nets[n])if(pads[i].l==4095)done[root(i)]=true;
+ cnt=0;
+ for(int n:{9,143,77})for(int i:nets[n]){
+ Ob a=pads[i];if(done[root(i)])continue;
+ for(Point t:delta){
+ Point q=a.p+t;
+ if(!ok(q,.225,n,4095,true))continue;
+ double w=.18;
+ if(!seg(a.p,q,n,a.l,w))continue;
+ seg(a.p,q,n,a.l,w,true);putvia(q,n);done[root(i)]=true;cnt++;break;
+ }
+ }
+ cerr<<"fans "<<cnt<<endl;return 0;
+}
+

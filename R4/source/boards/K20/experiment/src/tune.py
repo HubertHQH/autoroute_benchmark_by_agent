@@ -1,0 +1,95 @@
+s=open('cost.h').read()
+s=s.replace('bool flex=false;', '''unsigned char lane[N];int strongly=0;
+inline int couple(int u){
+ return strongly==0?0:(lane[u]?strongly*(16-lane[u])/16:strongly);
+}
+bool flex=false;''')
+s=s.replace('if(!c)return occ[u].hist;', 'if(!c)return occ[u].hist+(u<N?couple(u):0);')
+open('tune.h','w').write(s)
+s=open('costlocal.h').read().replace('cost.h','tune.h')
+open('tunelocal.h','w').write(s)
+s=open('smooth.cpp').read().replace('costlocal.h','tunelocal.h')
+a=s.index('bool improve(')
+s=s[:a]+'''
+int partner[600];vector<int>resetlane;
+bool fixid(int i){return i==514||i==685||i==1182||i==1264||i==1271||i==1276;}
+void couples(){
+ for(auto [i,j]:vector<pair<int,int>>{{12,13},{19,26},{20,27},{69,74},{82,83},{92,93},{103,104},{105,106},{107,108},{109,110},{129,130},{138,152},{176,177},{191,203},{198,212},{208,221},{238,246},{289,290},{295,296},{305,306},{318,319},{320,321},{322,323},{384,385},{386,387},{388,389},{390,391},{392,393},{394,395},{396,397},{471,472},{473,474}}){
+  partner[i]=j;partner[j]=i;
+ }}
+double metric(const Path&p){
+ int q=-1;double len=0;
+ for(int u:p){if(q>=0){int d=abs(u-q);
+ len+=d>=S?1.2:(d==1||d==W?1:1.41421356)*g;
+ }q=u;}
+ return len;}
+double otherlen;
+int nv(const Path&p){int c=0,q=-1;for(int u:p){if(q>=0&&abs(q-u)>=S)c++;q=u;}return c;}
+void laneinit(int n){
+ strongly=0;
+ for(int a:resetlane)lane[a]=0;
+ resetlane.clear();
+ if(!partner[n])return;
+ strongly=iter%2?14:9;otherlen=0;
+ for(int j:jobs[partner[n]]){
+ auto &p=T[j].p;otherlen+=metric(p);
+ for(int u:p){
+ for(int y=-11;y<=11;y++)for(int x=-11;x<=11;x++){
+ int r=x*x+y*y,v=u+x+y*W;
+ if(r>121||v<0||v>=N)continue;
+ if(!lane[v])resetlane.push_back(v);
+ int d= r<=25?16:r<=40?13:r<=64?8:4;
+ lane[v]=max<int>(lane[v],d);
+ }
+ }
+ }}
+int objective(const Path&p){
+ int c=edgecost(p);
+ if(strongly&&otherlen>0)c+=min(6000,int(abs(metric(p)-otherlen)*185));
+ return c;}
+''' +s[a:]
+s=s.replace('if(safe(b)&&edgecost(b)<edgecost(p))','if(safe(b)&&nv(b)<=nv(p)&&objective(b)<objective(p)&&(!strongly||abs(metric(b)-otherlen)<=abs(metric(p)-otherlen)+0.5))')
+s=s[:s.index(' int pressure=')] + '''
+ couples();layerfee[1]=5;layerfee[4]=1;
+ for(iter=0;iter<iters;iter++){
+ shuffle(order.begin(),order.end(),rng);expd=0;hits=0;
+ for(int n:order){
+ if(argc>4&&!partner[n])continue;
+ laneinit(n);
+ viaCost=strongly?590:iter%3==2?1080:650;turnCost=iter%3==2?23:36;
+ unnet(n);
+ for(int i:jobs[n]){
+ auto &t=T[i];if(fixid(i))continue;
+ mine(t,-1);
+ if(t.j>=0){
+ mode=iter%2?1:2;cap=60000;hfactor=strongly?15:11;
+ improve(t,0,t.p.size()-1);
+ if(iter%2==0){
+ int r=t.p.size()-1;
+ while(r>=15){
+ int l=max(0,r-52-int(rng()%58));mode=1+rng()%2;cap=6800;hfactor=strongly?14:11;
+ improve(t,l,r);
+ if(l==0)break;
+ r=min(int(t.p.size())-1,l+int(rng()%27));
+ }}
+ for(int r=int(t.p.size())-1;r>0;r--){
+ if(abs(t.p[r]-t.p[r-1])<S)continue;
+ int l=r-1;
+ while(l&&abs(t.p[l]-t.p[l-1])<S)l--;
+ if(l&&r-l<310&&t.p[r]/S==t.p[l-1]/S){
+ int a=max(0,l-17-int(rng()%35)),b=min(int(t.p.size()-1),r+17+int(rng()%35));
+ mode=1+rng()%2;cap=18000;hfactor=13;
+ if(improve(t,a,b)){r=min(r,int(t.p.size()));continue;}
+ }}
+ clean(t);
+ }
+ mine(t,1);
+ }
+ renet(n);
+ }
+ cerr<<iter<<" exp "<<expd<<" better "<<hits;
+ score(tag,false);estimate();dump(tag);
+ }
+}
+'''
+open('tune.cpp','w').write(s)

@@ -1,0 +1,8 @@
+s=open('b.h').read().replace('a.ref=="C61.2"','a.ref=="C61.2"||a.ref=="U1.K23"||a.ref=="U1.E21"||a.ref=="U1.AE15"||a.ref=="U1.J17"||a.ref=="U1.AE6"')
+open('trial.h','w').write(s)
+s=open('b.cpp').read().replace('"b.h"','"trial.h"')
+open('trial.cpp','w').write(s)
+s=open('local.cpp').read().replace('"b.cpp"','"trial.cpp"')
+s=s.replace('steps=10','steps=20').replace('depth>=2','depth>=3').replace('bad.size()>5-depth*2','bad.size()>6-depth*2')
+s=s.replace('save(name+to_string(iter),tasks);','save(name+to_string(iter),tasks);')
+open('tryloc.cpp','w').write(s)

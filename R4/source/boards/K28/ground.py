@@ -1,0 +1,6 @@
+s=open('router.cpp').read().replace('push(a.p+l*B,1,-1);','if(l!=3||s.in1<100)push(a.p+l*B,1+(l==3?500:l==2?180:0),-1);').replace('if(j!=layer)','if(j!=layer&&(j!=3||s.in1<100))').replace('layer%2?(i%4==2?s.vert:0):(i%4==0?s.vert:0)','layer==0?(i%4==2?s.vert:0):layer==1?(i%4==0?s.vert:0):0').replace('s.in1=20','s.in1=100')
+open("groutr.cpp","w").write(s)
+s=open("rescue.cpp").read().replace('router.cpp','groutr.cpp').replace('640,0,5,5,9','720,0,6,6,100').replace('490,0,4,4,7','630,0,5,6,step<6?100:step<12?29:18').replace('1500000','500000').replace('s.pen=30+rng()%65;s.weight=19+rng()%7','s.pen=24+rng()%45;s.weight=20+rng()%7').replace('min(15,6+e.trials)','min(12,3+e.trials/2)').replace('s.pen=0;s.lim=140000;s.weight=24','s.pen=0;s.lim=110000;s.weight=24')
+open('grip.cpp','w').write(s)
+s=open('seed.cpp').read().replace('#define INCLUDE_PLANES','#define INCLUDE_RIP').replace('bridge.cpp','grip.cpp').replace('110000,16,44,890,0,6,8,28','85000,18,42,870,0,6,6,100').replace('14,32','12,100').replace('s.weight=19','s.weight=22').replace('rip(15','rip(24')
+open('gseed.cpp','w').write(s)

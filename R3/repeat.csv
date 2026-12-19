@@ -1,0 +1,7 @@
+﻿board,rep,source_sha,shorting_items,unique_pairs,only_pads,missing
+input,1,b344bd0cd1c4cfde83ea5e522126aead0c5eea60c4ee622366882a28892745a0,76,19,True,499
+input,2,b344bd0cd1c4cfde83ea5e522126aead0c5eea60c4ee622366882a28892745a0,44,11,True,499
+input,3,b344bd0cd1c4cfde83ea5e522126aead0c5eea60c4ee622366882a28892745a0,56,14,True,499
+t07,1,ca367728a8b5ccad32b3c4a6a7ccd43b453eac0df7ca0c4899442a992324dcaf,104,26,True,0
+t07,2,ca367728a8b5ccad32b3c4a6a7ccd43b453eac0df7ca0c4899442a992324dcaf,104,26,True,0
+t07,3,ca367728a8b5ccad32b3c4a6a7ccd43b453eac0df7ca0c4899442a992324dcaf,104,26,True,0

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>K27 · Routing comparison</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5f0;color:#17322f;margin:0;font:15px "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1800px;margin:auto;padding:3vw}nav,header,.control,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}a{color:#065f53}nav{justify-content:space-between;font-size:13px}h1{font-size:clamp(24px,3vw,42px);letter-spacing:-1px;margin:28px 0 16px}select,input,button{border:1px solid #b7c8bf;color:inherit;background:#fdfef9;font:inherit;padding:8px 12px;border-radius:4px;max-width:100%}button{cursor:pointer}input{width:300px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}h2{font-size:16px;display:flex;justify-content:space-between}canvas{background:#142927;width:100%;height:clamp(360px,62vh,860px);cursor:grab;display:block;touch-action:none}canvas:active{cursor:grabbing}small,p{color:#506b65;font-size:13px;line-height:1.75}b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}footer{font-size:13px}#msg{font-size:13px;color:#236659}@media(max-width:800px){.pair{grid-template-columns:1fr}canvas{height:46vh}}
+.pair h2{min-height:42px;align-items:center}</style><main><nav><a href="../../index.html#K27">← Benchmark</a><span>PCB ROUTING BENCHMARK　 /　 K27</span></nav>
+<h1>K27 · RDIMM-DDR5</h1><div class="control"><select aria-label="Copper layer" id="layer"><option value="-1">All copper layers</option></select><input aria-label="Highlight net" id="net" list="nets" placeholder="Highlight nets by name"><datalist id="nets"></datalist><button id="reset">Reset view</button><span id="msg"></span></div>
+<div class="pair"><section><h2><select id="source" aria-label="source layout"><option value="0">R4 · 60 min</option><option value="2">R4 · 30 min</option><option value="3">R4 · 15 min</option><option value="4">R4 · 5 min</option><option value="5">R3 · 60 min</option><option value="6">R3 · 30 min</option><option value="7">R3 · 15 min</option><option value="8">R3 · 5 min</option><option value="9">R2 · adaptive selection</option><option value="10">R2 · fixed dimensions</option><option value="11">Unrouted</option><option value="1">Human reference</option></select></h2><canvas></canvas></section><section><h2><select id="other" aria-label="other layout"><option value="0">R4 · 60 min</option><option value="2">R4 · 30 min</option><option value="3">R4 · 15 min</option><option value="4">R4 · 5 min</option><option value="5">R3 · 60 min</option><option value="6">R3 · 30 min</option><option value="7">R3 · 15 min</option><option value="8">R3 · 5 min</option><option value="9">R2 · adaptive selection</option><option value="10">R2 · fixed dimensions</option><option value="11">Unrouted</option><option value="1">Human reference</option></select></h2><canvas></canvas></section></div>
+<footer id="key"></footer><p>Scroll to zoom. Drag to pan. Double-click to fit. The two panels share the same viewport. Select a layer or type part of a net name. The unrouted view uses the unchanged pad placement. Zones, ratsnest and silkscreen are hidden. Pads, arcs and via spans are approximate. For engineering review open the PCB with its matching project settings.</p><p>KiCad files · <a href="../../inputs/K27/data-center-rdimm-ddr5-tester.kicad_pcb">Input</a> · <a href="../../R2/fixed/K27/data-center-rdimm-ddr5-tester.kicad_pcb">R2 fixed</a> · <a href="../../R2/adaptive/K27/data-center-rdimm-ddr5-tester.kicad_pcb">R2 adaptive</a> · <a href="../../R3/boards/K27/data-center-rdimm-ddr5-tester.kicad_pcb">R3 final</a> · <a href="../../R4/boards/K27/data-center-rdimm-ddr5-tester.kicad_pcb">R4 final</a></p><p>Net tables · <a href="../../R2/nets/K27.csv">R2</a> · <a href="../../R3/nets/K27.csv">R3</a> · <a href="../../R4/nets/K27.csv">R4</a> · <a href="../../inputs/K27/README.md">Source and notices</a></p></main>
+<script src="geometry.js"></script><script>
+const $=s=>document.querySelector(s),cs=Array.from(document.querySelectorAll('canvas')),colors=['#ff906a','#87c69b','#c3a8ef','#e4bf73','#ed8da6','#a3ce7b','#faac88','#7295ed','#a5bade','#eb70af','#9dbe50','#899cde'],layer=$('#layer'),net=$('#net')
+const args=new URLSearchParams(location.search)
+for(const [key,fallback] of [['source','0'],['other','1']]){let val=args.get(key)||fallback;document.getElementById(key).value=Number.isInteger(+val)&&+val>=0&&+val<12?String(+val):fallback}
+net.value=args.get('net')||''
+const labels=boards[0].layers,clr=l=>l==labels.length-1?'#6bc6e7':colors[l%colors.length]
+labels.forEach((s,l)=>{layer.add(new Option((l+1)+' · '+s,l));let a=document.createElement('span');a.innerHTML='<b style="background:'+clr(l)+'"></b>';a.append(s);$('#key').append(a)})
+for(const n of [...new Set(boards.flatMap(b=>b.names))].sort())if(n)$('#nets').append(new Option(n,n))
+let z=1,x=0,y=0,drag,req
+const pt=boards[0].lines.flat(),xs=pt.map(p=>p[0]),ys=pt.map(p=>p[1]),x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys)
+function draw(){
+ let filter=net.value.toLowerCase(),l=+layer.value
+ let matches=[boards[+document.getElementById("source").value],boards[+document.getElementById("other").value]].map((b,i)=>{
+ let canvas=cs[i],r=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=w*r;canvas.height=h*r
+ let ctx=canvas.getContext('2d'),s=z*.92*Math.min(w/(x2-x1),h/(y2-y1));ctx.scale(r,r);ctx.translate(w/2+x,h/2+y);ctx.scale(s,s);ctx.translate(-(x1+x2)/2,-(y1+y2)/2)
+ ctx.lineCap='round';ctx.lineJoin='round'
+ for(const line of b.lines){ctx.beginPath();for(let p of line)ctx.lineTo(...p);ctx.closePath();ctx.strokeStyle='#91aaa0';ctx.lineWidth=1/s;ctx.stroke()}
+ let yes=b.names.map(n=>n.toLowerCase().includes(filter))
+ for(let bright of (filter?[false,true]:[true])){
+ ctx.globalAlpha=bright?.91:.09
+ for(let [a,c,u,v,w,t,n] of b.traces){if((l>=0&&t!=l)||yes[n]!=bright)continue;ctx.lineWidth=Math.max(w,.55/s);ctx.strokeStyle=clr(t);ctx.beginPath();ctx.moveTo(a,c);ctx.lineTo(u,v);ctx.stroke()}
+ ctx.fillStyle='#f4d99b'
+ for(let [a,c,w,h,ang,round,mask,n] of b.pads){if(yes[n]!=bright||(l>=0&&!(mask>>l&1)))continue;ctx.save();ctx.translate(a,c);ctx.rotate(-ang*Math.PI/180);if(round){ctx.beginPath();ctx.arc(0,0,w/2,0,Math.PI*2);ctx.fill()}else ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
+ for(let [a,c,w,h,n] of b.vias){if(yes[n]!=bright)continue;ctx.fillStyle='#bbd4c4';ctx.beginPath();ctx.arc(a,c,w/2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#142927';ctx.beginPath();ctx.arc(a,c,h/2,0,Math.PI*2);ctx.fill()}
+ }
+ return yes.filter(Boolean).length})
+ $('#msg').textContent=z.toFixed(1)+' ×'+(filter?'　Matching nets '+matches.join(' / '):'')
+}
+function render(){cancelAnimationFrame(req);req=requestAnimationFrame(draw)}
+function reset(){z=1;x=y=0;render()}
+for(let c of cs){
+ c.onwheel=e=>{e.preventDefault();let scale=Math.min(35,Math.max(.6,z*Math.exp(-e.deltaY*.0016)))/z;z*=scale;x=x*scale+(e.offsetX-c.clientWidth/2)*(1-scale);y=y*scale+(e.offsetY-c.clientHeight/2)*(1-scale);render()}
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX-x,e.clientY-y]}
+ c.onpointerup=c.onpointercancel=()=>drag=null
+ c.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];render()}}
+ c.ondblclick=reset
+}
+$('#reset').onclick=()=>{net.value='';layer.value=-1;reset()};document.getElementById("other").onchange=document.getElementById("source").onchange=layer.onchange=net.oninput=window.onresize=render;render()
+</script></html>

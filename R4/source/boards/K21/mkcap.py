@@ -1,0 +1,10 @@
+s=open('b.h').read().replace('void init(){','int vip[A];\nvoid init(){').replace('if(dd<.2249+a.c','''if(a.ref.substr(0,3)=="U1."&&dx<.005&&dy<.005)vip[k]=n;
+   if(dd<.2249+a.c''').replace('dd<.232 &&','dd<.232 && vip[k]!=n &&')
+open('cap.h','w').write(s)
+s=open('b.cpp').read().replace('"b.h"','"cap.h"').replace('return base+vi','return base+(vip[r]==n?260:0)+vi')
+open('cap.cpp','w').write(s)
+s=open('tryloc.cpp').read().replace('"trial.cpp"','"cap.cpp"')
+s=s.replace('save(name+to_string(iter),tasks);','if(iter%5==0||!todo||iter+1==atoi(argv[3]))save(name+to_string(iter),tasks);')
+open('caploc.cpp','w').write(s)
+s=open('focus.cpp').read().replace('"b.h"','"cap.h"').replace('return base+vi','return base+(vip[r]==n?320:0)+vi')
+open('capfocus.cpp','w').write(s)

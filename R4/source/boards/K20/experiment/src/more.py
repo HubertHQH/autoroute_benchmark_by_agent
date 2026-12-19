@@ -1,0 +1,6 @@
+s=open('board.py').read().replace("return src.rstrip()", """zone=zone.replace('0.16)','0.13)').replace('(min_thickness 0.127)','(min_thickness 0.1)')
+ zone+=zone.replace('In1.Cu','In4.Cu').replace('75100123','75100124')
+ return src.rstrip()""")
+open('plane.py','w').write(s)
+s=open('bump.cpp').read().replace('iter==0?105000:36000','iter==0?115000:16000').replace('cap=50000;penalty=90+iter*8;','cap=145000;penalty=54+rng()%112;').replace('p=attempt(i,2)','p=attempt(i,3)').replace('cap=25000','cap=48000').replace('auto a=attempt(j,1)','auto a=attempt(j,3)').replace('iter%2?9:5','iter%2?7:3')
+open('more.cpp','w').write(s)

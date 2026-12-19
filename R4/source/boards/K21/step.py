@@ -1,0 +1,7 @@
+s=open("quick.cpp").read().replace('dx<=a.w-.064&&dy<=a.h-.064','dx<=a.w-.032&&dy<=a.h-.032')
+s=s.replace('int nv=0;','int nv=0,weight=19,vcost=365;')
+s=s.replace('dist(p,b.p)*14/10+(Z(p)!=Z(b.p)&&b.l!=8?340:0)','dist(p,b.p)*weight/10+(Z(p)!=Z(b.p)&&b.l!=8?vcost*7/10:0)').replace('p,g+470','p,g+vcost')
+s=s.replace('if(route(a,b,b<0?12000:55000))done++;','''if(route(a,b,b<0?25000:40000)||b>=0&&route(b,a,50000))done++;''')
+s=s.replace('out("routes.txt")','out("r2.txt")').replace('err("failed.txt")','err("f2.txt")')
+s=s.replace('if((!vm[p%A]','if((!vm[p%A]')
+open("second.cpp","w").write(s)

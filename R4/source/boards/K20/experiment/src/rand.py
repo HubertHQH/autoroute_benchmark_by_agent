@@ -1,0 +1,5 @@
+s=open('deep.cpp').read()
+s=s.replace('if(!T[i].p.size())list.push_back(i);','if(!T[i].p.size()&&i!=1182&&i!=1264)list.push_back(i);')
+s=s.replace('int allow=1;', '''int allow=(iter%7==4&&list.size()<=4?2:1);''').replace('if(!cur)break;','if(cur<=2)break;')
+s=s.replace('viaCost=145+rng()%210','viaCost=110+rng()%290').replace('hfactor=10+rng()%6','hfactor=10+rng()%7').replace('penalty=140+rng()%280','penalty=100+rng()%340')
+open('rand.cpp','w').write(s)

@@ -1,0 +1,18 @@
+from pathlib import Path
+s=Path('next.cpp').read_text()
+s=s[:s.index('void legal(')]
+s=s.replace('int bad=0;','int bad=0;vector<int> self;')
+s=s.replace('bool search(Net&t,Edge&e,int cap,bool strict){','bool limited;bool search(Net&t,Edge&e,int cap,bool strict){')
+s=s.replace('if(!side&&owner[p])','if(!limited&&!side&&owner[p])')
+s=s.replace('if(path.empty()&&b>=0','if(!limited&&path.empty()&&b>=0')
+s=s.replace('int extra=(level==4?2:level==5?4:0);','int extra=(level==4?2:level==5?5:0);')
+s=s.replace('if(k>1&&pref[q])extra-=3;', 'if(k>1&&pref[q])extra-=3;')
+s=s.replace('return k>=3?.08:.0625;', 'return .0625;')
+s=s.replace('(t.k>=3?(z(p)==0||z(p)==3?.155:.16):.125)', '(.125)')
+s=s.replace('int sign=1,side=0;', 'int sign=1,side=0;')
+s=s.replace('if(g-old<opt)', 'if(g-old<opt)')
+s=s.replace('if(!old)seen.push_back(p);','if(!old)seen.push_back(p);')
+s=s.replace('if(b>=0){\n   int dg=dist(p,goal[side]);\n   if(dg<closest){closest=dg;first=p;}\n  }','')
+s=s.replace('if(p>=V){\n   for(int d:closevia)', 'if(owner[p])return; if(p>=V){\n   for(int d:closevia)')
+s=s.replace('for(auto&t:nets)if(t.pts.size()>1){','for(auto&t:nets)if(t.pts.size()>1){')
+Path('core.h').write_text(s)

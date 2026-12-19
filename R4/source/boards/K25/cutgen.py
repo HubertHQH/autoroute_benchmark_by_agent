@@ -1,0 +1,2 @@
+s=open('pair.cpp').read().replace('if(!ok||r.holes.size()>orig[idx].holes.size()||r.line.size()>=orig[idx].line.size()*1.05)continue;', 'if(!ok||r.holes.size()>=orig[idx].holes.size()||r.line.size()>=orig[idx].line.size()*1.10)continue;').replace('guide(R[mate],5+rng()%11);','guide(R[mate],0);').replace('650+rng()%390','1100+rng()%800').replace('success&&r.holes.size()<=2','success&&r.holes.size()<orig[idx].holes.size()').replace('it<32','it<14')
+open('cut.cpp','w').write(s)

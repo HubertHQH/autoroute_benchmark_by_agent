@@ -1,0 +1,49 @@
+#define main initial
+#include "base.cpp"
+#undef main
+#include <queue>
+#include <ctime>
+const int W=1540,H=910,N=W*H,L=6;
+const int layers[]={1,2,8,64,256,1024};
+static short block[N*L],via[N];
+static int dista[N*L],prevv[N*L];
+static unsigned short stamp[N*L];
+int epoch;
+Point pos(int z){return {107.+(z%W)*.1,46.+(z%N/W)*.1};}
+int loc(Point p){return int(round((p.x-107)*10))+W*int(round((p.y-46)*10));}
+void mark(short &x,int n){if(x==0)x=n;else if(x!=n)x=-1;}
+void fillob(Ob o){
+ double R=o.r+o.gap+.23;
+ int x0=max(0,(int)((o.p.x-o.a-R-107)*10)),x1=min(W-1,int((o.p.x+o.a+R-107)*10));
+ int y0=max(0,(int)((o.p.y-o.b-R-46)*10)),y1=min(H-1,int((o.p.y+o.b+R-46)*10));
+ for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++){
+ int i=x+y*W;
+ Point p=pos(i);
+ if(o.intersect(p,.225+o.gap))mark(via[i],o.kind==2?o.n:-1);
+ if(o.intersect(p,.045+o.gap+.0044))for(int j=0;j<L;j++)if(o.l&layers[j])mark(block[i+N*j],o.n?o.n:-1);
+ }
+}
+void draw(int n,int l,Point p,Point q,double w,bool output){
+ if(output)out<<n<<" "<<l<<" "<<p.x<<" "<<p.y<<" "<<q.x<<" "<<q.y<<" "<<w<<"\n";
+ if(!l){fillob({p,0,0,.225,n,4095,.101,1});return;}
+ int k=max(1,int(ceil((q-p).len()/.045)));
+ for(int j=0;j<=k;j++)fillob({p+(q-p)*(double(j)/k),0,0,w*.5,n,l,.102,2});
+}
+struct Q{
+ int f,g,i;
+ bool operator<(const Q& b)const{return f>b.f;}
+};
+int dirs[]={1,-1,W,-W,W+1,W-1,-W+1,-W-1};
+long long pops;
+void setup(){
+ initial();out.close();out.open("fixed.txt");out.precision(10);
+ for(int i=0;i<N;i++){
+ Point p=pos(i);
+ if(p.x<107.3||p.x>259.6||p.y<46.3||p.y>135.7)for(int j=0;j<L;j++)block[i+j*N]=-1;
+ if(p.x<107.5||p.x>259.38||p.y<46.5||p.y>135.5)via[i]=-1;
+ }
+ for(auto a:pads)fillob(a);string line;ifstream masks("extract.log");while(getline(masks,line))if(line.find("mask ")==0){istringstream ss(line);string s;int l;double x,y,X,Y;ss>>s>>l>>x>>y>>X>>Y;fillob({{(x+X)/2,(y+Y)/2},(X-x)/2,(Y-y)/2,0,-1,l==1?1:2,.05,0});}
+ ifstream is("base.txt");
+ int n,l;Point p,q;double w;
+ while(is>>n>>l>>p.x>>p.y>>q.x>>q.y>>w)draw(n,l,p,q,w,true);
+}

@@ -1,0 +1,56 @@
+#include "base.h"
+#include <numeric>
+struct Shape{
+ int n,l;
+ double x,y,r,s,rad;
+ double low,high,up,down;
+ bool rect=false;
+ void box(){
+  low=min(x,r);high=max(x,r);up=min(y,s);down=max(y,s);
+ }
+ double pt(double u,double v) const{
+  if(rect)return hypot(max({0.,low-u,u-high}),max({0.,up-v,v-down}));
+  double a=r-x,b=s-y;
+  double k=(a==0&&b==0)?0:min(1.,max(0.,((u-x)*a+(v-y)*b)/(a*a+b*b)));
+  return hypot(u-x-a*k,v-y-b*k);
+ }
+ double dist(const Shape&b) const{
+  if(n==b.n||l>=0&&b.l>=0&&l!=b.l||low>b.high+2+b.rad||b.low>high+2+b.rad||up>b.down+2+b.rad||b.up>down+2+b.rad)return 2.;
+  double d=min({pt(b.x,b.y),pt(b.r,b.s),b.pt(x,y),b.pt(r,s)});
+  if(b.rect)d=min({d,pt(b.r,b.y),pt(b.x,b.s)});
+  return d-b.rad;
+ }
+};
+vector<Shape> obs2;
+void add(Shape a){a.box();obs2.push_back(a);}
+double target(int n){
+ switch(n){
+  case 42:case 55:case 76:case 224:return 1.2;
+  case 463:case 575:case 576:case 579:case 582:case 583:case 584:case 586:case 587:case 588:case 589:case 625:case 628:case 550:case 551:return .64;
+  case 5:case 459:return .28;
+  case 66:case 460:case 461:case 465:case 273:case 641:case 602:case 633:case 640:return .35;
+  case 2:case 521:case 529:case 530:case 531:case 652:case 653:return .25;
+  case 6:case 7:return .15;
+ }
+ if(n>=332&&n<=353||n>=648&&n<=651||n>=68&&n<=71||n>=393&&n<=396)return .182;
+ if(n>=44&&n<=51||n>=488&&n<=500||n>=519&&n<=527||n>=663&&n<=670)return .14;
+ return .1;
+}
+void loadCopper(){
+ readpads();
+ ifstream in("pads.txt");string line;
+ while(getline(in,line)){
+  Pad p;double th,dy,rr;int side;
+  istringstream ss(line);
+  ss>>p.n>>p.r>>p.num>>p.x>>p.y>>p.a>>p.b>>th>>p.k>>p.drill>>dy>>side>>rr>>p.name;
+  if(int(th)%180)swap(p.a,p.b),swap(p.drill,dy);
+  p.a/=2;p.b/=2;
+  double r=(p.k==0||p.k==2)?min(p.a,p.b):(p.k==4?rr/1e6:0.);
+  p.l=side==0?0:1;
+  add({p.n,p.drill?-1:p.l,p.x-p.a+r,p.y-p.b+r,p.x+p.a-r,p.y+p.b-r,r,0,0,0,0,true});
+  if(p.drill){
+   r=min(p.drill,dy)/2;
+   add({p.n,-1,p.x-p.drill/2+r,p.y-dy/2+r,p.x+p.drill/2-r,p.y+dy/2-r,r+.125});
+  }
+ }
+}

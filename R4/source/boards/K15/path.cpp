@@ -1,0 +1,284 @@
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <queue>
+#include <algorithm>
+#include <cmath>
+#include <string>
+#include <ctime>
+using namespace std;
+const int W=2048,H=1150,S=W*H,L=5,N=S*L;
+double X(int i){return 74+i%W*.05;}
+double Y(int i){return 74+(i%S/W)*.05;}
+int pos(double x,double y){return int(round((y-74)*20))*W+int(round((x-74)*20));}
+struct Pad{int n,l,h,c;double x,y,w,t,d;string ref,pin,name;
+int id(){return pos(x,y)+(l&&!h?3:0)*S;}
+};
+vector<Pad> pads,by[2000];
+short tr[N],vi[S];
+int dista[N],pr[N],done[N],tag;
+int D[]={1,W+1,W,W-1,-1,-W-1,-W,1-W};
+void mark(short &a,int n){if(!a)a=n;else if(a!=n)a=-1;}
+bool ok(int a,int n){return !a||a==n;}
+void init(){
+for(int i=0;i<S;i++){
+double x=X(i),y=Y(i),e=min({x-74.9584,175.184-x,y-74.906,129.906-y,max({132.3024-x,x-141.002,122.65-y})});
+if(e<.2)for(int l=0;l<L;l++)tr[l*S+i]=-1;
+if(e<.34||(x>86.39&&x<92.45&&y>98.32&&y<101.06))vi[i]=-1;
+}
+string line;ifstream in("objects");
+while(getline(in,line)){
+istringstream ss(line);Pad p;ss>>p.n>>p.l>>p.h>>p.c>>p.x>>p.y>>p.w>>p.t>>p.d>>p.ref>>p.pin>>p.name;
+if(p.ref=="MASK"&&p.w<2)continue;pads.push_back(p);if(p.n)by[p.n].push_back(p);
+int a=p.n?p.n:-1;
+for(int y=max(0,int((p.y-74-p.t/2-.6)*20));y<H&&y*.05+74<p.y+p.t/2+.6;y++)
+for(int x=max(0,int((p.x-74-p.w/2-.6)*20));x<W&&x*.05+74<p.x+p.w/2+.6;x++){
+int i=y*W+x;
+double dx=abs(X(i)-p.x),dy=abs(Y(i)-p.y);
+double g=p.c?hypot(dx,dy)-p.w/2:hypot(max(0.,dx-p.w/2),max(0.,dy-p.t/2));
+double h=p.h?(p.c?hypot(dx,dy)-p.d/2:g):-0+10;
+if(g<.184||h<.315)for(int l=0;l<L;l++)if(p.h||l==(p.l?3:0))mark(tr[l*S+i],a);
+if(g<.328||h<.453)mark(vi[i],a);
+if(g<.14||h<.33)vi[i]=-1;
+}
+}
+}
+
+#include <random>
+#include <cassert>
+#include <set>
+#include <iomanip>
+using Path=vector<int>;
+struct Entry{int idx,link;};
+int head[N+S],seen[N+S],iter;
+float hist[N+S];
+vector<Entry> heap(1);
+int freehead;
+vector<int> tt,tv,vv,hard;
+void templates(){
+ for(int y=-11;y<=11;y++)for(int x=-11;x<=11;x++){
+  int k=x*x+y*y,d=y*W+x;
+  if(k<25)tt.push_back(d);
+  if(k<58)tv.push_back(d);
+  if(k<111)vv.push_back(d);
+  if(k<65)hard.push_back(d);
+ }
+}
+struct Result{Path path,vias;vector<int> mask;};
+Result res[2000];int net[2000],hits[2000],id;
+void mask(Result &r){
+ ++iter;r.mask.clear();
+ auto put=[&](int p){if(seen[p]!=iter)seen[p]=iter,r.mask.push_back(p);};
+ for(int v:r.vias){
+  for(int k:hard)put(N+v+k);
+  for(int k:vv)put(N+v+k);
+  for(int l=0;l<L;l++)for(int k:tv)put(v+l*S+k);
+ }
+ for(int i:r.path){
+   for(int k:tt)put(i+k);
+   for(int k:tv)put(N+i%S+k);
+ }
+}
+void place(int t){
+ for(int i:res[t].mask){
+  int h=freehead;
+  if(!h){h=heap.size();heap.push_back({t,head[i]});}
+  else{freehead=heap[h].link;heap[h]={t,head[i]};}
+  head[i]=h;
+ }
+}
+void remove_edge(int t){
+ for(int i:res[t].mask){
+   int *p=head+i;
+   while(heap[*p].idx!=t){assert(*p);p=&heap[*p].link;}
+   int h=*p;*p=heap[h].link;heap[h].link=freehead;freehead=h;
+ }
+}
+inline bool samehole(int j,int p){
+ for(int v:res[j].vias){int dx=p%W-v%W,dy=p/W-v/W;if(dx*dx+dy*dy<65)return true;}return false;
+}
+inline bool block(int i,int n){
+ for(int h=head[i];h;h=heap[h].link){
+  int j=heap[h].idx;
+  if(net[j]!=n||(i>=N&&samehole(j,i-N)))return true;
+ }
+ return false;
+}
+vector<int> conflicts(Result &r,int n,bool charge){
+ vector<int> ids;
+ auto collect=[&](int i){
+ bool any=false;
+ for(int h=head[i];h;h=heap[h].link){
+  int j=heap[h].idx;
+  if(net[j]!=n||(i>=N&&samehole(j,i-N))){
+   if(find(ids.begin(),ids.end(),j)==ids.end())ids.push_back(j);
+   any=true;
+  }
+ }
+ if(any&&charge){
+  if(i<N){for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)hist[i+y*W+x]+=0.72f;}
+  else {for(int k:tt)hist[i+k]+=38;}
+ }
+ };
+ for(int i:r.path)collect(i);
+ for(int i:r.vias)collect(N+i);
+ return ids;
+}
+void dump(string file){
+ ofstream out(file);
+ for(int t=1;t<=id;t++){
+ auto&r=res[t];auto&p=r.path;
+ for(int i:r.vias)out<<net[t]<<" v "<<X(i)<<" "<<Y(i)<<"\n";
+ for(int i=0,j;i+1<p.size();i=j){
+   j=i+1;int a=p[i],step=p[j]-a;
+   if(p[j]/S!=a/S)continue;
+   while(j+1<p.size()&&p[j+1]-p[j]==step)j++;
+   int b=p[j];out<<net[t]<<" "<<a/S<<" "<<X(a)<<" "<<Y(a)<<" "<<X(b)<<" "<<Y(b)<<"\n";
+ }
+ }
+ ofstream state(file+".state");
+ for(int t=1;t<=id;t++){
+ state<<t<<" "<<res[t].path.size();
+ for(int i:res[t].path)state<<" "<<i;state<<" "<<res[t].vias.size();
+ for(int i:res[t].vias)state<<" "<<i;state<<"\n";}
+}
+struct Node{int f,g,i;bool operator<(const Node& a)const{return f>a.f||(f==a.f&&g<a.g);}};
+struct Edge{Pad a,b;double length;};
+vector<Edge>edges;
+void tasks(){
+for(auto &v:by)if(v.size()>1){
+int n=v[0].n;
+if(n==6||n==3||n==4){for(auto p:v)if(!p.h)edges.push_back({p,p,-1});continue;}
+vector<double>d(v.size(),1e9);vector<int>p(v.size());
+for(int j=0;j<v.size();j++){
+int k=min_element(d.begin(),d.end())-d.begin();
+if(j)edges.push_back({v[k],v[p[k]],d[k]});
+d[k]=1e10;
+for(int i=0;i<v.size();i++)if(d[i]<1e10){
+double g=hypot(v[k].x-v[i].x,v[k].y-v[i].y);
+if(g<d[i])d[i]=g,p[i]=k;
+}
+}
+}
+stable_sort(edges.begin(),edges.end(),[](auto&a,auto&b){auto score=[](auto& e){return e.length*(e.a.name.find("_N")!=string::npos||e.a.name.find("_P")!=string::npos?0.68:1)+(e.a.n==5?4:0);};return score(a)<score(b);});
+}
+mt19937 rng(63);
+int heur,viafee,bend;
+bool route(int t,int limit,int penalty,Result &ans){
+Edge &e=edges[t-1];
+int n=e.a.n,a=e.a.id(),b=e.b.id();bool plane=e.length<0;
+if(!plane&&a%S==b%S&&(a==b||e.a.h||e.b.h)){ans.path={a};return true;}
+priority_queue<Node>q[2];tag+=4;int side=0;
+auto push=[&](int i,int g,int p){
+ if(i<0||i>=N||!ok(tr[i],n)||done[i]>=tag+2)return;
+ if(done[i]>=tag&&(done[i]!=tag+side||dista[i]<=g))return;
+ if(block(i,n)){if(!penalty)return;g+=penalty;}
+ if(penalty)g+=min(180,(int)hist[i]);
+ if(done[i]==tag+side&&dista[i]<=g)return;
+ int goal=side?a:b;
+ int x=abs(i%W-goal%W),y=abs(i%S/W-goal%S/W);
+ int h=plane?0:heur*max(x,y)+(heur*41/100)*min(x,y)+(!(side?e.a:e.b).h&&goal/S!=i/S?viafee/2:0);
+ dista[i]=g;pr[i]=p;done[i]=tag+side;q[side].push({g+h,g,i});
+};
+if(e.a.h){for(int l=0;l<L;l++)push(a%S+l*S,0,-1);}else push(a,0,-1);
+if(!plane){side=1;
+if(e.b.h){for(int l=0;l<L;l++)push(b%S+l*S,0,-1);}else push(b,0,-1);}
+int best=1e9,A=-1,B=-1,countdown=200;
+while(limit-->0){
+ if(!plane)side=1-side;
+ if(q[side].empty())break;
+ auto u=q[side].top();q[side].pop();int i=u.i;
+ if(done[i]>=tag+2)continue;
+ done[i]=tag+side+2;
+ auto visit=[&](int j,int cost){
+  if(done[j]>=tag&&((done[j]-tag)&1)!=side){
+   int val=u.g+cost+dista[j];
+   if(val<best)A=i,B=j,best=val;
+   return;}
+  push(j,u.g+cost,i);};
+ for(int r=0;r<8;r++){
+  int j=i+D[r];int l=i/S;visit(j,(r%2?14:10)+(l==1&&r%4==2||l==2&&r%4==0||l==4&&r%4==2?2:0)+(l==4)+(pr[i]>=0&&i-pr[i]!=D[r]?bend:0));}
+ if(ok(vi[i%S],n)){
+   int v=N+i%S;
+   bool blocked=block(v,n);
+   if(!blocked||penalty){
+    int add=(blocked?penalty*11:0)+(penalty?min(2400,(int)hist[v]):0);
+    if(plane){if(u.g+add<best)A=i,best=u.g+add;}
+    else for(int l=0;l<L;l++)if(l!=i/S)visit(i%S+l*S,viafee+add);
+   }
+ }
+ if(A!=-1&&(plane?u.g>=best:--countdown<=0))break;
+}
+if(A<0)return false;
+for(int i=A;i>=0;i=pr[i])ans.path.push_back(i);
+reverse(ans.path.begin(),ans.path.end());
+for(int i=B;i>=0;i=pr[i])ans.path.push_back(i);
+if(plane)ans.vias.push_back(A%S);
+else for(int j=1;j<ans.path.size();j++)if(ans.path[j]/S!=ans.path[j-1]/S){
+ int v=ans.path[j]%S;
+ for(int w:ans.vias){
+  int x=w%W-v%W,y=w/W-v/W;if(x*x+y*y<65)return false;}
+ ans.vias.push_back(v);
+}
+return true;
+}
+void loadstate(string file){
+ ifstream in(file+".state");int t,k;
+ while(in>>t>>k){res[t].path.resize(k);for(int &i:res[t].path)in>>i;
+  in>>k;res[t].vias.resize(k);for(int &i:res[t].vias)in>>i;
+  mask(res[t]);place(t);
+ }
+}
+int main(int argc,char**argv){
+ init();templates();tasks();id=edges.size();
+ string prefix=argv[2];int best=id;
+ vector<int> todo;
+ for(int t=1;t<=id;t++)net[t]=edges[t-1].a.n,todo.push_back(t);
+ if(argc>3)loadstate(argv[3]);
+ for(int pass=0;pass<atoi(argv[1]);pass++){
+  if(pass)shuffle(todo.begin(),todo.end(),rng);
+  int count=0,cost=0,vias=0;
+  for(int t:todo){
+   remove_edge(t);
+   if(!res[t].path.empty()&&conflicts(res[t],net[t],false).empty()){place(t);continue;}
+   Result r;Edge&e=edges[t-1];
+   heur=pass?14+rng()%3:15;viafee=e.length>12?760:880;bend=31;
+   int pen=min(195,12+pass*4);
+   if(!route(t,pass?500000:250000,pen,r)){
+    r=Result();heur=18;
+    if(!route(t,550000,pen/2,r)){
+      cerr<<"stuck "<<t<<" "<<net[t]<<" "<<e.a.ref<<" "<<e.b.ref<<endl;
+      place(t);continue;}
+   }
+   res[t]=move(r);mask(res[t]);place(t);
+   count++;
+  }
+  vector<int> next;vector<pair<int,int>> order;
+  for(int t=1;t<=id;t++){
+   remove_edge(t);
+   auto c=conflicts(res[t],net[t],true);
+   place(t);
+   vias+=res[t].vias.size();cost+=res[t].path.size();
+   if(!c.empty()||res[t].path.empty()){
+    next.push_back(t);order.push_back({-int(c.size()),t});}
+  }
+  sort(order.begin(),order.end());vector<int> ripped;
+  for(auto [nc,t]:order){
+   remove_edge(t);
+   if(conflicts(res[t],net[t],false).empty()&&!res[t].path.empty())place(t);
+   else ripped.push_back(t);
+  }
+  int miss=ripped.size();
+  cerr<<clock()<<" pass "<<pass<<" miss "<<miss<<" active "<<next.size()<<" updates "<<count<<" vias "<<vias<<" len "<<cost<<" left ";
+  for(int j:ripped)cerr<<net[j]<<"."<<j<<" ";cerr<<endl;
+  if(miss<best){
+    vector<Result> old;for(int j:ripped){old.push_back(move(res[j]));res[j]=Result();}
+    best=miss;dump(prefix+to_string(miss));
+    for(int i=0;i<miss;i++)res[ripped[i]]=move(old[i]);
+  }
+  for(int t:ripped)place(t);
+  if(!miss)break;
+  todo=move(next);
+ }
+}

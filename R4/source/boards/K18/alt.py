@@ -1,0 +1,15 @@
+from pathlib import Path
+s=Path('pdn.cpp').read_text().replace('min(560,22+iter*7)','min(650,25+iter*9)').replace('14+iter/2','19+iter/2')
+s=s.replace('int vc=viaCost+(critical(n)?80:0);','int vc=viaCost+(critical(n)?50:0);if(!hard&&iter>12)vc=max(450,vc-9*(iter-12));')
+s=s.replace('int pc=planeCost;', 'int pc=planeCost; if(!hard&&iter>2)pc+=min(150,10*iter);')
+s=s.replace('if(!dista[b])visited.push_back(b);','if(!dista[b])visited.push_back(b);')
+s=s.replace('int h=plane?0:', 'int h=plane?0:')
+s=s.replace('if(iter==0&&any_of(todo.begin(),todo.end(),[](int n){return wires[n].fails>0;}))return 3;', '')
+s=s.replace('crit','crit')
+s=s.replace('if(iter||argc>4)shuffle(todo.begin(),todo.end(),rng);','''if(iter||argc>4)shuffle(todo.begin(),todo.end(),rng);
+  if(!iter)stable_sort(todo.begin(),todo.end(),[](int a,int b){return (planes[a]!=0)<(planes[b]!=0);});''')
+s=s.replace('k<5;k++','k<3;k++').replace('viaCost=k<3?850:510','viaCost=k<2?900:620')
+s=s.replace('hs=k<2?11:10','hs=k<1?11:10')
+s=s.replace('if(iter&&w.fails==0&&w.conf&&w.conflicts(0)==0)','if(iter&&w.fails==0&&w.conf&&w.conflicts(0)==0)')
+s=s.replace('for(int n:nets){\n   Wire &w=wires[n];\n   w.block(-1);','for(int n:nets){\n   Wire &w=wires[n];\n   w.block(-1);')
+Path('alt.cpp').write_text(s)

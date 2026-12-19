@@ -1,0 +1,10 @@
+from pathlib import Path
+s=Path('n2.cpp').read_text()
+s=s.replace('int iter;', 'int iter,root=-1;')
+s=s.replace('int penalty=','int pcost=180,bend=31;int penalty=').replace('pw?105:vcost','pw?(a[i].ref=="U6"?110:pcost):vcost').replace(']?26:85',']?bend:100')
+s=s.replace('if(iter>1&&rng()%4==0)first=todo[rng()%todo.size()];','if(root>=0)first=todo[root%todo.size()];else if(iter>1&&rng()%4==0)first=todo[rng()%todo.size()];')
+s=s.replace('}else if(todo.size()){','if(root>=0)shuffle(todo.begin(),todo.end(),rng);\n }else if(todo.size()){')
+s=s.replace('int main(int argc','int start(int argc')
+s=s.replace('int lim=pw?18000:hard?2600000:2100000;', 'int lim=pw?13000:hard?230000:2100000;')
+s=s.replace('if(iter>5||hard)','if(!hard&&iter>5)')
+Path("opt.h").write_text(s)

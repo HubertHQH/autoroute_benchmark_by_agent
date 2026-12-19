@@ -1,0 +1,377 @@
+#include <cstdio>
+#include <cmath>
+#include <cstdlib>
+#include <cstdint>
+#include <array>
+#include <vector>
+#include <map>
+#include <unordered_map>
+#include <set>
+#include <queue>
+#include <algorithm>
+#include <string>
+#include <iostream>
+#include <fstream>
+#include <chrono>
+#include <random>
+#include <numeric>
+using namespace std;
+using Clock=chrono::steady_clock;
+auto start=Clock::now();
+double sec(){return chrono::duration<double>(Clock::now()-start).count();}
+constexpr int S=20,W=3350,H=2100,M=W*H,Z=6,T=M*Z,ALL=T+M;
+constexpr int D[]={1,1+W,W,W-1,-1,-1-W,-W,1-W};
+int gx(double x){return lround((x-99)*S);}
+int xy(double x,double y){return gx(x)+W*gx(y);}
+int X(int p){return p%W;}
+int Y(int p){return p%M/W;}
+double mm(int i){return 99+i*1./S;}
+int dist(int p,int q){
+ int x=abs(X(p)-X(q)),y=abs(Y(p)-Y(q));return max(x,y)*10+min(x,y)*4;
+}
+int net12(int n){return n==35||n==323||n==324||n==325;}
+struct Pad{
+ int n,z,pos,id; string ref;
+ double x,y,u,v,w,h,c;
+ int circle,plane,hv,crit;
+ int node(){return pos+M*max(0,z);}
+};
+Pad pads[4000];
+map<int,vector<int>> nets;
+struct Job{
+ int a,b,n; int len,crit;
+ vector<int> path,stamps;
+ int trials=0;
+ bool fixed=false;
+ bool plane(){return b<0;}
+};
+vector<Job> jobs(1);
+vector<short> block,owner;
+vector<uint8_t> nearpad,history;
+unordered_map<int,vector<short>> overlap;
+vector<int> used;
+vector<unsigned> score;
+vector<signed char> back;
+void merge(short &x,int n){if(!x)x=n;else if(x!=n)x=-1;}
+void rect(int n,int z,double x,double y,double w,double h,double r,double c,bool pad=false){
+ if(!n)n=-1;
+ for(int j=max(0,gx(y-h-r-c-.3));j<=min(H-1,gx(y+h+r+c+.3));j++)
+ for(int i=max(0,gx(x-w-r-c-.3));i<=min(W-1,gx(x+w+r+c+.3));i++){
+  double a=max(0.,abs(mm(i)-x)-w),b=max(0.,abs(mm(j)-y)-h),d=sqrt(a*a+b*b)-r;
+  int p=i+j*W;
+  if(d<c+.05+.004){
+   if(z==-1)for(int k=0;k<Z;k++)merge(block[k*M+p],n);
+   else if(z!=-2)merge(block[z*M+p],n);
+  }
+  if(d<c+.225-1e-7)merge(block[T+p],n);
+  if(pad){
+   if(z<0&&d<.24)block[T+p]=-1;
+   if(d<.255)nearpad[p]=max<int>(nearpad[p],d<.145?2:1);
+  }
+ }
+}
+void initial(bool high){
+ fill(block.begin(),block.end(),0);
+ for(auto &q:pads)if(q.w>0){
+  double r=q.circle?q.w*.5:0.;
+  rect(q.n,q.z,q.u,q.v,q.w*.5-r,q.h*.5-r,r,max(q.c,high?.2:0.),true);
+ }
+ for(double x:{166.5,210.52})for(double y:{130.5,174.48})rect(-1,-1,x,y,0,0,2.03,.02);
+ for(auto [x,y]:vector<pair<double,double>>{{123.82,127.98},{123.83,102.64},{169.968,102.656},{123.83,120.654},{136.83,102.66}})
+  rect(-1,1,x,y,1.03,.94,0,.015);
+ rect(-1,-2,102.54,151.025,2.54,37.975,0,.02);
+ for(int i=0;i<W;i++)for(int j=0;j<H;j++){
+  double x=mm(i),y=mm(j);int p=i+W*j;
+  if(x<100.45||y<100.45||x>264.55||y>193.8||y>189.48&&(x<145.45||x>195.85)||y>188.74&&x<145.25)block[T+p]=-1;
+  if(x<100.3||x>264.7||y<100.3||y>197.4||y>189.64&&(x<145.3||x>196.0)||y>188.9&&x<145.1||y>193.9&&x>155.9&&x<158.4)
+   for(int k=0;k<Z;k++)block[k*M+p]=-1;
+  // PCIe contacts must be entered from above
+  if(y>196.9) for(int k=0;k<2;k++)if(!block[k*M+p])block[k*M+p]=-1;
+ }
+}
+void load(){
+ ifstream f("pads.dat");int i;
+ while(f>>i){
+  Pad &p=pads[i];p.id=i;
+  f>>p.n>>p.ref>>p.z>>p.x>>p.y>>p.u>>p.v>>p.w>>p.h>>p.circle>>p.plane>>p.hv>>p.crit>>p.c;
+  p.pos=xy(p.x,p.y); if(p.n)nets[p.n].push_back(i);
+ }
+ for(auto &[n,v]:nets){
+  if(v.size()<2)continue;
+  if(pads[v[0]].plane){
+   for(auto i:v)if(pads[i].z>=0)jobs.push_back({i,-1,n,0,0});
+   continue;
+  }
+  vector<array<int,3>> edges;
+  for(int i:v)for(int j:v)if(j<i){
+   Pad &a=pads[i],&b=pads[j];
+   int d=dist(a.pos,b.pos);
+   if(a.z>=0&&b.z>=0&&a.z!=b.z)d+=340;
+   edges.push_back({d,i,j});
+  }
+  sort(edges.begin(),edges.end());
+  map<int,int> group;for(int i:v)group[i]=i;
+  for(auto [d,i,j]:edges)if(group[i]!=group[j]){
+   int from=group[i];for(int k:v)if(group[k]==from)group[k]=group[j];
+   jobs.push_back({i,j,n,d,pads[i].crit});
+  }
+ }
+}
+vector<int> trOff[2],tvOff[2],vvOff[2];
+void setup(){
+ block.resize(ALL);owner.resize(ALL);nearpad.resize(M);history.resize(ALL);score.resize(T);back.resize(T);
+ for(int hv=0;hv<=1;hv++){
+  for(int i=-15;i<=15;i++)for(int j=-15;j<=15;j++){
+   int k=i+j*W;double d=hypot(i,j)/S;
+   if(d<.2+.1*hv-1e-7)trOff[hv].push_back(k);
+   if(d<.375+.1*hv-1e-7)tvOff[hv].push_back(k);
+   if(d<.55+.1*hv-1e-7)vvOff[hv].push_back(k);
+  }
+ }
+}
+vector<short> viaNet;
+vector<int> vias(const vector<int>&path){
+ vector<int> result;
+ for(int i=1;i<(int)path.size();i++)if(path[i]/M!=path[i-1]/M)result.push_back(path[i]%M);
+ return result;
+}
+vector<int> viamult;
+void stamp(int id){
+ Job &r=jobs[id];int n=r.n,h=net12(n);auto &st=r.stamps;
+ auto mark=[&](int p){
+  short &a=owner[p];
+  if(a==id)return;
+  if(a==0)a=id;
+  else{
+   if(a>0){overlap[p].push_back(a);a=-1;}
+   auto &o=overlap[p];if(o.back()==id)return;o.push_back(id);
+  }
+  st.push_back(p);
+ };
+ for(int p:r.path)if(p<T){
+  for(int u:trOff[h])mark(p+u);
+  for(int u:tvOff[h])mark(T+p%M+u);
+ }
+ for(int p:vias(r.path)){
+  for(int u:vvOff[h])mark(T+p+u);
+  for(int z=0;z<Z;z++)for(int u:tvOff[h])mark(z*M+p+u);
+  if(viamult[p]++==0)viaNet[p]=n;
+ }
+}
+void unstamp(int id){
+ Job &r=jobs[id];
+ for(int p:r.stamps){
+  if(owner[p]==id)owner[p]=0;
+  else{
+   auto &v=overlap[p];v.erase(find(v.begin(),v.end(),id));
+   if(v.size()==1){owner[p]=v[0];overlap.erase(p);}
+  }
+ }
+ for(int p:vias(r.path))if(--viamult[p]==0)viaNet[p]=0;
+ r.stamps.clear();
+}
+int hit(int p,int n){
+ int i=owner[p];
+ if(!i)return 0;
+ bool via=p>=T;
+ auto bad=[&](int id){
+  if(jobs[id].n!=n)return jobs[id].fixed?1000000:1;
+  if(!via)return 0;
+  int v=p-T;
+  if(viaNet[v]==n)return 0;
+  auto &path=jobs[id].path;
+  for(int j=1;j<path.size();j++)if(path[j]/M!=path[j-1]/M){
+   int u=path[j]%M;
+   if((X(u)-X(v))*(X(u)-X(v))+(Y(u)-Y(v))*(Y(u)-Y(v))<100)return 1000000;
+  }
+  return 0;
+ };
+ if(i>0)return bad(i);
+ int a=0;for(int j:overlap[p])a=max(a,bad(j));
+ return a;
+}
+struct Node{
+ int f,p,g;
+ bool operator<(const Node&n)const{return f>n.f||(f==n.f&&g<n.g);}
+};
+int maxsteps=80000,bias=125,penalty=0,viacost=650,corner=38,vipcost=680;
+long long expanded=0;
+int preferred=0;
+const unsigned side=1u<<31;
+int viaExtra(int p,Pad&a,Pad&b){
+ if(!nearpad[p])return 0;
+ if(nearpad[p]==1)return 85;
+ if(p==a.pos||p==b.pos)return vipcost;
+ return vipcost+530;
+}
+bool inzone(int n,int p){
+ double x=mm(X(p)),y=mm(Y(p));
+ if(n==553)return x>172.5&&x<234.5&&y>143.5&&y<180.5;
+ if(n==6)return x>110.5&&x<154.5&&y>135.5&&y<183.5;
+ if(n==797)return x>110.5&&x<259.5&&y>108.5&&y<187.5;
+ if(n==35)return x>146.5&&y>114.5;
+ return true;
+}
+vector<int> trace(int n){vector<int> path;while(n>=0){
+ path.push_back(n);int k=back[n]; if(k<0)break;
+ n=k<8?n-D[k]:n%M+(k-8)*M;
+}return path;}
+vector<int> solve(int id){
+ Job &r=jobs[id];int n=r.n;
+ bool plane=r.plane();
+ Pad &a=pads[r.a],&b=pads[plane?r.a:r.b];
+ int targets[2]={b.pos,a.pos};
+ priority_queue<Node> que[2];
+ int best=100000000,l=-1,h=-1,steps=0,limit=maxsteps;
+ int pref=preferred?preferred:2+((abs(X(a.pos)-X(b.pos))>abs(Y(a.pos)-Y(b.pos)))?0:1)+2*(n%2);
+ if(plane)limit=min(limit,30000);
+ auto setnode=[&](int p,int s,int g,int k){
+  if(!score[p])used.push_back(p);
+  score[p]=g|(s?side:0);back[p]=k;
+  int f=g;
+  if(!plane){
+   int d=dist(p,targets[s]);f+=d*bias/100;
+   if(p/M>=2&&d>350&&r.len>1200)f-=100;
+  }
+  que[s].push({f,p,g});
+ };
+ auto meets=[&](int p,int q,int s,int g){
+  int total=g+int(score[q]&~side);
+  if(total<best){
+   best=total;l=s?q:p;h=s?p:q;
+   limit=min(limit,steps+100);
+  }
+ };
+ auto put=[&](Pad &pad,int s){
+  for(int z=0;z<Z;z++)if(pad.z==z||pad.z==-1){
+   int p=pad.pos+z*M;
+   if(block[p]&&block[p]!=n)continue;
+   int t=hit(p,n);
+   if(t&&(!penalty||t>10))continue;
+   if(score[p]){meets(p,p,s,1);continue;}
+   setnode(p,s,1,-1);
+  }
+ };
+ put(a,0);if(!plane)put(b,1);
+ int s=1;
+ while(steps++<limit){
+  s=plane?0:1-s;
+  auto &q=que[s];
+  while(!q.empty()&&((score[q.top().p]&~side)!=q.top().g))q.pop();
+  if(q.empty())break;
+  Node node=q.top();q.pop();
+  int p=node.p,g=node.g,z=p/M,base=p%M,prev=back[p];
+  if(g>=best)continue;
+  bool inner=z>=2;
+  for(int k=0;k<8;k++){
+   int v=p+D[k],bl=block[v];
+   if(bl&&bl!=n)continue;
+   int cost=(k&1)?14:10;
+   if(prev>=0&&prev<8&&prev!=k){
+    int turn=abs(k-prev);turn=min(turn,8-turn);
+    if(turn>=3)continue;
+    cost+=turn==1?corner:corner*2+40;
+   }
+   if(!plane&&r.len>1800){
+    if(!inner)cost+=r.crit?5:2;
+    else if(z!=pref)cost+=(z%2!=pref%2?2:1);
+   }
+   int ng=g+cost+history[v]; unsigned old=score[v];
+   bool same=(old>>31)==s;
+   if(ng>=best||(old&&same&&ng>=int(old&~side)))continue;
+   int t=hit(v,n);
+   if(t){
+    if(!penalty||t>10)continue;
+    ng+=penalty;
+    if(old&&same&&ng>=int(old&~side))continue;
+   }
+   if(old&&!same)meets(p,v,s,ng);else setnode(v,s,ng,k);
+  }
+  int v=base+T;
+  if((block[v]&&block[v]!=n)||prev>=8)continue;
+  int t=hit(v,n);
+  if(t&&(!penalty||t>10))continue;
+  bool shared=viaNet[base]==n;
+  int extra=shared?0:viaExtra(base,a,b);
+  int ng=g+(t?penalty*12:0)+history[v]*5+extra;
+  if(plane){
+   if(!inzone(n,base))continue;
+   ng+=shared?0:100;
+   if(ng<best){best=ng;l=p;h=v;}
+   if(ng==best&&extra==0&&!t)limit=min(limit,steps+120);
+   continue;
+  }
+  ng+=shared?30:viacost;
+  if(ng>best)continue;
+  for(int j=0;j<Z;j++)if(j!=z){
+   int u=base+j*M;
+   unsigned old=score[u];
+   if(old&&(old>>31)!=s)meets(p,u,s,ng);
+   else if(!old||ng<int(old&~side))setnode(u,s,ng,8+z);
+  }
+ }
+ expanded+=steps;
+ vector<int> path;
+ if(l>=0){
+  path=trace(l);reverse(path.begin(),path.end());
+  if(plane)path.push_back(h);
+  else if(l!=h){
+   auto other=trace(h);
+   path.insert(path.end(),other.begin(),other.end());
+  }
+  auto vs=vias(path);
+  for(int i=0;i<vs.size();i++)for(int j=0;j<i;j++){
+   int x=X(vs[i])-X(vs[j]),y=Y(vs[i])-Y(vs[j]);
+   if(x*x+y*y<81)path.clear();
+  }
+ }
+ for(int i:used)score[i]=0;
+ used.clear();
+ return path;
+}
+void save(string fn){
+ ofstream o(fn);int missed=0;double len=0;set<int> allvias;
+ for(int i=1;i<jobs.size();i++){
+  auto &r=jobs[i];
+  if(r.path.empty())missed++;
+  o<<i<<" "<<r.n<<" "<<r.a<<" "<<r.b;
+  auto &p=r.path;
+  for(int j=0;j<p.size();j++){
+   if(j>0&&p[j]/M==p[j-1]/M)len+=double(dist(p[j],p[j-1]))/10/S;
+   if(j>0&&j+1<p.size()&&p[j]-p[j-1]==p[j+1]-p[j]&&p[j]/M==p[j-1]/M)continue;
+   o<<" "<<X(p[j])<<" "<<Y(p[j])<<" "<<p[j]/M;
+  }
+  for(int v:vias(p))allvias.insert(v);
+  o<<"\n";
+ }
+ printf("%.2fs: missed %d, vias %d, length %.1f, steps %lld\n",sec(),missed,(int)allvias.size(),len,expanded);fflush(stdout);
+}
+void greedy(){
+ setup();viaNet.resize(M);viamult.resize(M);load();
+ initial(true);
+ vector<int> order;for(int i=1;i<jobs.size();i++)order.push_back(i);
+ auto priority=[](int id){
+  auto &r=jobs[id];
+  if(net12(r.n))return -100;
+  if(r.plane())return 200;
+  if(r.len<2000)return 300+r.len;
+  if(r.crit)return 3000+r.len/3;
+  return 30000+r.len;
+ };
+ stable_sort(order.begin(),order.end(),[&](int a,int b){return priority(a)<priority(b);});
+ bool hv=true;int cnt=0,miss=0;
+ for(int id:order){
+  auto &r=jobs[id];
+  if(hv&&!net12(r.n)){initial(false);hv=false;}
+  r.fixed=hv;
+  auto path=solve(id);
+  if(path.empty())miss++;
+  else{r.path=move(path);stamp(id);}
+  if(++cnt%200==0){printf("routed %d of %d, %d misses %.2fs, %lld\n",cnt,(int)order.size(),miss,sec(),expanded);fflush(stdout);}
+ }
+ save("first.txt");
+}
+int main(int argc,char **argv){
+ greedy();
+}
+

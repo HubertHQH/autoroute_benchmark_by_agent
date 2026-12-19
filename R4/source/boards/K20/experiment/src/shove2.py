@@ -1,0 +1,6 @@
+s=open('shove.cpp').read()
+s=s.replace('v.size()>7','v.size()>8').replace('if(q.empty()||nv(q)>nv(b[k])','if(q.empty()||nv(q)>nv(b[k])').replace('vs<1||dl>1.3*vs||dg>3','vs<1||dl>2.0*vs||dg>4').replace('hfactor=12+rng()%4;penalty=iter%2?114:53;turnCost=19;layerfee[1]=5;','hfactor=11+rng()%4;penalty=iter%3==0?25:iter%3==1?42:87;turnCost=12;layerfee[1]=2;').replace('cap=32000','cap=64000')
+s=s.replace('0,p.size()-1,1500','0,p.size()-1,2250').replace('viaCost=620','viaCost=845').replace('>metric(old)+max(1.,.085*metric(old))','>metric(old)+max(3.,.125*metric(old))')
+s=s.replace('setup();masks();couples();','setup();masks();couples();rng.seed(113);')
+s=s.replace('changes.clear();commitp(i,p);','changes.clear();commitp(i,p);')
+open('shove2.cpp','w').write(s)

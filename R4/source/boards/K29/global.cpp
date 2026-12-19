@@ -1,0 +1,418 @@
+
+#include <algorithm>
+#include <random>
+#include <numeric>
+#include <cassert>
+#include <cmath>
+#include <cstdio>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <queue>
+#include <ctime>
+using namespace std;
+constexpr double H=2.54/12, X=44.7228-50*H,Y=370.1184-1650*H;
+constexpr int W=2016,R=1710,S=W*R;
+int pos(double x,double y){return lround((x-X)/H)+W*lround((y-Y)/H);}
+int xx(int i){return i%W;} int yy(int i){return i%S/W;}
+double px(int i){return X+H*xx(i);} double py(int i){return Y+H*yy(i);}
+struct Pad {int n,i,rect,smd,power; double x,y,w,h; string ref,num;};
+vector<Pad> pads;
+vector<int> nets[900];
+struct Edge{int a,b,d;vector<int> path;};
+vector<Edge> E;
+struct Cell {int id,g;short block,via; int prev;int target; short tracks,vias,hist,vhist;};
+Cell c[S*2];
+int run,n;
+void mark(short &s,int k){s=s==0||s==k?k:-1;}
+int root[5000];
+int findr(int i){return root[i]==i?i:root[i]=findr(root[i]);}
+int oct(int x,int y){return 10*max(x,y)+4*min(x,y);}
+int dist(int a,int b){return oct(abs(xx(a)-xx(b)),abs(yy(a)-yy(b)));}
+void init(){
+ for(int i=0;i<S;i++){
+ double x=px(i),y=py(i);
+ if(x<40.6||x>455.7||y<29.8||y>374.4||(x<191.2&&y<46.3)) c[i].block=c[i+S].block=c[i].via=-1;
+ if(x>71.8&&x<110.2&&y>358) c[i].block=c[i].via=-1;
+ }
+ ifstream in("pads");Pad p;
+ while(in>>p.n>>p.x>>p.y>>p.w>>p.h>>p.rect>>p.smd>>p.power>>p.ref>>p.num){
+ p.i=pos(p.x,p.y);
+ int j=pads.size();root[j]=j;nets[p.n].push_back(j); pads.push_back(p);
+ double r=p.rect?0:min(p.w,p.h)/2;
+ for(int y=-26;y<=26;y++)for(int x=-26;x<=26;x++){
+ int i=p.i+y*W+x;if(i<0||i>=S)continue;
+ double d=hypot(max(0.,abs(px(i)-p.x)-p.w/2+r),max(0.,abs(py(i)-p.y)-p.h/2+r))-r;
+ if(d<.50)c[i].via=-1;
+ if(d<(p.rect?.337:.316))for(int k=0;k<2-p.smd;k++)mark(c[i+k*S].block,p.n?p.n:-1);
+ }
+ }
+ vector<Edge> all;
+ for(int k=1;k<900;k++)for(int i:nets[k])for(int j:nets[k])if(i<j)all.push_back({i,j,dist(pads[i].i,pads[j].i)});
+ sort(all.begin(),all.end(),[](auto &a,auto &b){return a.d<b.d;});
+ for(auto &a:all)if(findr(a.a)!=findr(a.b)){root[findr(a.a)]=findr(a.b);E.push_back(a);}
+}
+struct Item{int i,g,f;bool operator<(const Item&o)const{return f==o.f?g<o.g:f>o.f;}};
+int D[]={1,-1,W,-W,W-1,W+1,-W+1,-W-1};
+long long pops;
+vector<int> tree[5000];
+void reset(){
+ for(int j=0;j<pads.size();j++){
+ root[j]=j;auto &p=pads[j];
+ tree[j]={p.i};if(!p.smd)tree[j].push_back(p.i+S);
+ }
+}
+struct Queue{
+ static const int M=200000;
+ int head[M],minf,last,size;
+ struct B{int i,g,next;} data[13500000];
+ Queue(){fill_n(head,M,-1);minf=M;last=size=0;}
+ void push(Item a){
+ int f=min(M-1,a.f/3);assert(last<13500000);minf=min(minf,f);data[last]={a.i,a.g,head[f]};head[f]=last++;size++;
+ }
+ int pop(){
+ while(head[minf]<0)minf++;
+ auto a=data[head[minf]];head[minf]=a.next;size--;return a.i;
+ }
+ void clear(){
+ if(minf<M) fill(head+minf,head+min(M,minf+3000),-1);
+ if(size)fill_n(head,M,-1);
+ minf=M;last=size=0;
+ }
+}q;
+
+int weight=17, viaCost=245, wrongWay=25, diagonal=19, bendCost=20;
+int mode=0,pen=120;
+vector<int> bynet[900];
+vector<int> active;
+mt19937 rng(1317);
+void setup(){
+ for(int j=0;j<E.size();j++) bynet[pads[E[j].a].n].push_back(j);
+ for(int k=1;k<900;k++)if(bynet[k].size())active.push_back(k);
+}
+void occupy(Edge &e,int delta){
+ int prev=-1;
+ for(int i:e.path){
+ bool via=abs(prev-i)==S;prev=i;
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)c[i+x+y*W].tracks+=delta;
+ for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)if(x*x+y*y<8)c[i%S+x+y*W].vias+=delta;
+ if(via){
+ for(int y=-3;y<=3;y++)for(int x=-3;x<=3;x++){
+ int j=i%S+W*y+x,d=x*x+y*y;
+ if(d<8)for(int k=0;k<2;k++)c[j+k*S].tracks+=delta;
+ if(d<13)c[j].vias+=delta;
+ }
+ }
+ }
+}
+int clashes(Edge &e,int bump=0){
+ if(e.path.empty())return 1;
+ int prev=-1,r=0;
+ for(int i:e.path){
+ if(c[i].tracks){
+ r++;
+ if(bump)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+ Cell &a=c[i+y*W+x]; a.hist=min(2000,a.hist+(x||y?bump/3:bump));}
+ }
+ if(abs(prev-i)==S&&c[i%S].vias){
+ r+=3;
+ if(bump)for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){
+ Cell &a=c[i%S+y*W+x];a.vhist=min(6000,a.vhist+bump);}
+ }
+ prev=i;
+ }
+ return r;
+}
+void occNet(int k,int f){for(int j:bynet[k])occupy(E[j],f);}
+int checkNet(int k,int bump=0){int r=0;for(int j:bynet[k])r+=clashes(E[j],bump);return r;}
+void resetNet(int k){
+ for(int j:nets[k]){
+ root[j]=j;auto &p=pads[j];tree[j]={p.i};if(!p.smd)tree[j].push_back(p.i+S);
+ }
+}
+
+bool route(Edge &e,int limit){
+ auto &a=pads[e.a], &b=pads[e.b];
+ n=a.n;run++;
+ int A=findr(e.a),B=findr(e.b);
+ int tx=xx(b.i),ty=yy(b.i),xmin=tx,xmax=tx,ymin=ty,ymax=ty;
+ for(int i:tree[B]){xmin=min(xmin,xx(i));ymin=min(ymin,yy(i));xmax=max(xmax,xx(i));ymax=max(ymax,yy(i));}
+ auto estimate=[=](int v){int x=xx(v),y=yy(v);return oct(max(0,max(x-xmax,xmin-x)),max(0,max(y-ymax,ymin-y)));};
+ q.clear();
+ for(int i:tree[B])c[i].target=run;
+ for(int i:tree[A]){
+ c[i].prev=-1;c[i].g=0;c[i].id=run;
+ q.push({i,0,estimate(i)*weight/10});
+ }
+ while(q.size&&limit-->0){
+ int u=q.pop();if(c[u].id==-run)continue;
+ c[u].id=-run;int g=c[u].g;pops++;
+ int l=u>=S,base=u-l*S;
+ if(c[u].target==run){
+ for(int i=u;i!=-1;i=c[i].prev)e.path.push_back(i);
+ root[A]=B;
+ tree[B].insert(tree[B].end(),tree[A].begin(),tree[A].end());
+ tree[B].insert(tree[B].end(),e.path.begin(),e.path.end());
+ tree[A].clear();
+ return true;
+ }
+ int prev=u-c[u].prev;
+ for(int j=0;j<9;j++){
+ int v=u+(j==8?(l?-S:S):D[j]);
+ Cell &t=c[v];
+ if(t.id==-run)continue;if(t.block&&t.block!=n)continue;
+ int cost;
+ if(j==8){auto &w=c[base];if(w.via)continue;cost=viaCost;
+ if(mode){
+ if(w.vias){if(mode==1)continue;cost+=pen*4;}
+ if(mode==2)cost+=w.vhist;
+ }}
+ else cost=(j<4?(l==j/2?10:wrongWay):diagonal)+(prev==D[j]||c[u].prev==-1?0:bendCost);
+ if(mode){
+ if(t.tracks){if(mode==1)continue;cost+=pen;}
+ if(mode==2)cost+=t.hist;
+ }
+ int ng=g+cost;
+ if(t.id==run&&ng>=t.g)continue;
+ t.id=run;t.g=ng;t.prev=u;
+ int h=estimate(v);
+ q.push({v,ng,ng+h*weight/10});
+ }
+ }
+ return false;
+}
+void add(Edge &e){
+ int prev=-1;
+ for(int i:e.path){
+ bool via=abs(prev-i)==S;prev=i;
+ for(int y=-3;y<=3;y++)for(int x=-3;x<=3;x++){
+ int j=i+W*y+x,d=x*x+y*y;
+ if(d<4)mark(c[j].block,n);
+ if(d<8)c[j%S].via=-1;
+ if(via){
+ if(d<8)for(int k=0;k<2;k++)mark(c[j%S+k*S].block,n);
+ if(d<13)c[j%S].via=-1;
+ }
+ }
+ }
+}
+
+void save(const string &file){
+ ofstream f(file);
+ for(auto &e:E){f<<e.a<<" "<<e.b<<" "<<e.path.size(); for(int i:e.path)f<<" "<<i;f<<"\n";}
+}
+void load(const string &file){
+ ifstream f(file);int len;
+ for(auto &e:E){f>>e.a>>e.b>>len;assert(f);e.path.resize(len);for(int &v:e.path)f>>v;}
+}
+bool locked(int k){return nets[k].size()>16;}
+void prepare(){
+ for(int k:active)if(locked(k)){
+ n=k;for(int j:bynet[k])add(E[j]);
+ }else occNet(k,1);
+}
+void output(const char*file){
+ FILE *o=fopen(file,"w");int count=0,vias=0;
+ vector<short> branch(2*S);
+ for(auto &e:E)for(int i:e.path)branch[i]++;
+ for(auto &e:E)if(!e.path.empty()){
+ auto &p=e.path;n=pads[e.a].n;count++;
+ for(int k=0;k+1<p.size();){
+ int i=p[k],j=p[++k];
+ if(abs(i-j)==S){
+ fprintf(o," (via (at %.6f %.6f) (size 0.55) (drill 0.3) (layers \"F.Cu\" \"B.Cu\") (net %d))\n",px(i),py(i),n);vias++;
+ }else{
+ int d=j-i;while(k+1<p.size()&&p[k+1]-j==d&&branch[j]<2)j=p[++k];
+ fprintf(o," (segment (start %.6f %.6f) (end %.6f %.6f) (width 0.2) (layer \"%c.Cu\") (net %d))\n",px(i),py(i),px(j),py(j),i<S?'F':'B',n);
+ }
+ }
+ }
+ fclose(o);fprintf(stderr,"%.2fs %d routed %d vias %lld pops\n",clock()*.001,count,vias,pops);
+}
+void seed(){
+ reset();
+ int k=0;
+ for(auto &e:E){
+ if(route(e,min(160000,5500+e.d*30)))add(e);
+ if(++k%500==0)output("progress");
+ }
+ output("second");
+ weight=21;
+ for(auto &e:E)if(e.path.empty()){
+ swap(e.a,e.b);
+ if(route(e,240000))add(e);
+ if(++k%100==0)output("progress");
+ }
+ output("third");
+ weight=25;
+ for(auto &e:E)if(e.path.empty()){
+ if(route(e,7800000))add(e);
+ else fprintf(stderr,"failed %d %d %d %d\n",pads[e.a].n,e.a,e.b,e.d);
+ }
+ save("start.dat");
+}
+
+using Paths=vector<vector<int>>;
+Paths extract(int k){
+ Paths back;
+ for(int j:bynet[k]){back.emplace_back();swap(back.back(),E[j].path);}
+ return back;
+}
+void restore(int k,Paths &back){
+ int p=0;for(int j:bynet[k])swap(E[j].path,back[p++]);
+}
+bool rewire(int k,int lim,int flip){
+ resetNet(k);
+ vector<int> order=bynet[k];if(flip&2)shuffle(order.begin(),order.end(),rng);
+ for(int j:order){
+ auto &e=E[j];if(flip&1)swap(e.a,e.b);
+ if(flip&4&&tree[findr(e.b)].size()>tree[findr(e.a)].size())swap(e.a,e.b);
+ if(!route(e,lim))return false;
+ }
+ return true;
+}
+void negotiate(int loops,string stem){
+ int best=999;
+ for(int it=0;it<loops;it++){
+ vector<int> bad;
+ int count=0;
+ for(int k:active)if(!locked(k)){
+ occNet(k,-1);
+ int a=checkNet(k,55+min(it*3,110));
+ if(a){count+=a;bad.push_back(k);}
+ occNet(k,1);
+ }
+ fprintf(stderr,"%.2fs %d bad %d clashes %d  ",clock()*.001,it,int(bad.size()),count);
+ for(int k:bad)fprintf(stderr," %d",k);fprintf(stderr,"\n");fflush(stderr);
+ if(bad.size()<best){best=bad.size();save(stem+".dat");}
+ if(!bad.size()){output(stem.c_str());break;}
+ shuffle(bad.begin(),bad.end(),rng);
+ pen=140+min(18*it,450);weight=16;viaCost=300;
+ int fb=0;
+ for(int k:bad){
+ occNet(k,-1);
+ if(checkNet(k)){
+ auto back=extract(k);mode=1;int flip=rng()%2+4;
+ if(!rewire(k,180000,flip)){
+ extract(k);mode=2;fb++;
+ if(!rewire(k,1700000,flip))restore(k,back);
+ }
+ }
+ occNet(k,1);
+ }
+ fprintf(stderr,"  %d soft\n",fb);
+ }
+}
+
+struct Score{
+ int vias=0,len=0,bends=0;
+ int value()const{return vias*525+len+bends*27;}
+ void path(const vector<int>&p){
+ int old=0;
+ for(int t=1;t<p.size();t++){
+ int d=p[t]-p[t-1];
+ if(abs(d)==S)vias++;
+ else{len+=abs(d)==1||abs(d)==W?10:14;if(old&&old!=d&&abs(old)!=S)bends++;}
+ old=d;
+ }
+ }
+};
+Score metric(int k=0){
+ Score v;
+ if(k){for(int j:bynet[k])v.path(E[j].path);}
+ else for(auto &e:E)v.path(e.path);return v;
+}
+bool legalvias(int k){
+ vector<int> vv;
+ for(int j:bynet[k]){
+ auto &p=E[j].path;
+ for(int i=1;i<p.size();i++)if(abs(p[i]-p[i-1])==S){
+ for(int u:vv){int x=xx(p[i])-xx(u),y=yy(p[i])-yy(u);if(x*x+y*y<9)return false;}
+ vv.push_back(p[i]);
+ }
+ }
+ return true;
+}
+bool better(Score a,Score b){
+ if(a.vias>b.vias||a.len>b.len*1.10+80)return false;
+ return a.value()<b.value();
+}
+void report(int iter,int changed){
+ auto v=metric();
+ fprintf(stderr,"%.2fs iter %d changed %d vias %d len %.1f bends %d pops %lld\n",clock()*.001,iter,changed,v.vias,v.len*H/10,v.bends,pops);
+ fflush(stderr);
+}
+void improve(int loops,string stem){
+ mode=1;
+ for(int it=0;it<loops;it++){
+ int changed=0;
+ shuffle(active.begin(),active.end(),rng);
+ weight=it%3==0?12:it%3==1?11:10;viaCost=it%3==0?480:it%3==1?620:420;
+ wrongWay=it%2?10:13;diagonal=it%2?14:15;bendCost=it%3==0?24:it%3==1?20:32;
+ for(int k:active){
+ auto a=metric(k);
+ if(it>0&&!a.vias&&a.bends<2)continue;
+ occNet(k,-1);auto back=extract(k);
+ int flip=(rng()%2)+4+(it>0&&it%3==1&&nets[k].size()<14?2:0);
+ if(rewire(k,120000+180000*(it%3),flip)&&better(metric(k),a)&&legalvias(k))changed++;
+ else restore(k,back);
+ occNet(k,1);
+ }
+ report(it,changed);
+ save(stem+to_string(it)+".dat");
+ output((stem+to_string(it)).c_str());
+ }
+}
+
+void globalroute(int loops,string stem){
+ vector<int> ids(E.size());
+ iota(ids.begin(),ids.end(),0);
+ mode=2;pen=48;weight=13;wrongWay=23;diagonal=18;viaCost=490;bendCost=27;
+ reset();
+ for(int j:ids){
+ auto &e=E[j];
+ if(tree[findr(e.a)].size()<tree[findr(e.b)].size())swap(e.a,e.b);
+ if(!route(e,1300000)){
+ weight=18;
+ if(!route(e,6000000)) fprintf(stderr,"fail initial %d\n",j);
+ weight=13;
+ }
+ if(locked(n))add(e);else occupy(e,1);
+ }
+ report(-1,0);save(stem+"seed.dat");
+ int best=999;
+ for(int it=0;it<loops;it++){
+ vector<int> bad;
+ int count=0;
+ for(int k:active)if(!locked(k)){
+ occNet(k,-1);
+ int a=checkNet(k,min(90,25+it*4));
+ if(a){count+=a;bad.push_back(k);}
+ occNet(k,1);
+ }
+ fprintf(stderr,"it %d bad %d clashes %d\n",it,int(bad.size()),count);
+ if(bad.size()<best){best=bad.size();save(stem+".dat");}
+ if(!bad.size()){output(stem.c_str());break;}
+ shuffle(bad.begin(),bad.end(),rng);
+ pen=55+min(15*it,510);
+ weight=it<5?13:15;
+ int fb=0;
+ for(int k:bad){
+ occNet(k,-1);
+ if(checkNet(k)){
+ auto back=extract(k);mode=1;int flip=(rng()%2)+4;
+ if(it<4||!rewire(k,bad.size()<10?4000000:330000,flip)){
+ extract(k);mode=2;fb++;
+ if(!rewire(k,3300000,flip)||!legalvias(k))restore(k,back);
+ }
+ }
+ occNet(k,1);
+ }
+ report(it,fb);
+ }
+}
+int main(int argc,char**argv){
+ init();setup();
+ globalroute(50,argv[1]);
+ return 0;
+}
