@@ -1,0 +1,11 @@
+{
+  "id": "K07",
+  "name": "CM5-Minima",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/cm5_minima/CM5_MINIMA_3.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/cm5_minima/CM5_MINIMA_3.kicad_pcb",
+  "license": "CERN-OHL-S-2.0",
+  "original_sha256": "123e209e6245cbcc344c1c70b425dcb44a12cd0a2d05f00a39d3f2e7ff307ffa",
+  "unrouted_sha256": "10d55e76de8381f798d4a23ba830ba3653021605c2c699cbc625fb6ea1aaca70"
+}

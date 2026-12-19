@@ -1,1 +1,9 @@
 * text=auto eol=lf
+*.kicad_pcb -text -diff
+*.kicad_pro -text
+*.kicad_dru -text
+*.pro -text
+**/notices/** -text
+**/source/** -text
+**/geometry.js -text -diff
+*.pdf binary

@@ -1,0 +1,11 @@
+{
+  "id": "K21",
+  "name": "Daisho-Mainboard",
+  "repo": "greatscottgadgets/daisho",
+  "commit": "1d2f5e1cb16a9a724f957cc6c99e63b601e5cac0",
+  "source_path": "hw/main_board/main_board.kicad_pcb",
+  "source_url": "https://github.com/greatscottgadgets/daisho/blob/1d2f5e1cb16a9a724f957cc6c99e63b601e5cac0/hw/main_board/main_board.kicad_pcb",
+  "license": "GPL-2.0-or-later",
+  "original_sha256": "47556b43319b5fa0cde34ca68122a49dd88af2db79be9d3dc7ab61a77ef2bc02",
+  "unrouted_sha256": "402d46a98cf2b3743fe6a557ffda8b88957556163395cedc58ab0aa319949c02"
+}

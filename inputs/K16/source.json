@@ -1,0 +1,11 @@
+{
+  "id": "K16",
+  "name": "HackRF-One",
+  "repo": "greatscottgadgets/hackrf",
+  "commit": "468c5d93b66032c892c95bbf9ff15ff1b803e84f",
+  "source_path": "hardware/hackrf-one/hackrf-one.kicad_pcb",
+  "source_url": "https://github.com/greatscottgadgets/hackrf/blob/468c5d93b66032c892c95bbf9ff15ff1b803e84f/hardware/hackrf-one/hackrf-one.kicad_pcb",
+  "license": "GPL-2.0-or-later",
+  "original_sha256": "558d73553c7c2b2ae77dad541c87e671f3b2e982306f25e6fabed8d1e879e438",
+  "unrouted_sha256": "735fe42e60bbcbd51fbbca10e22d3d6aa05e01da11139fef8d4c8c1462fdd774"
+}

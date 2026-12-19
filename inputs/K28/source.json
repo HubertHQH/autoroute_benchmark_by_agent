@@ -1,0 +1,11 @@
+{
+  "id": "K28",
+  "name": "Amiga-2000-ATX",
+  "repo": "mariuszk911/Amiga-2000-ATX",
+  "commit": "05fee1ad58b1eca8bffe4e2d10241399b3234f49",
+  "source_path": "2000EATX-KiCAD/2000ATX.kicad_pcb",
+  "source_url": "https://github.com/mariuszk911/Amiga-2000-ATX/blob/05fee1ad58b1eca8bffe4e2d10241399b3234f49/2000EATX-KiCAD/2000ATX.kicad_pcb",
+  "license": "GPL-3.0",
+  "original_sha256": "076a72218bfc94a71ddb75a645b85144cee064c597800c8b6fbab8f40c2ae3c6",
+  "unrouted_sha256": "e5ad911d4271743fadbe0b9b00b0a144ad3d2f97769f4dbe69e742a4feebbd05"
+}

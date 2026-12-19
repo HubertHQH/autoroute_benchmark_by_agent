@@ -1,0 +1,11 @@
+{
+  "id": "K19",
+  "name": "Video-Demo",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/video/video.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/video/video.kicad_pcb",
+  "license": "GPL-3.0 (repository default)",
+  "original_sha256": "f620675158ddd5c61e5ce9e15f4c92b230ae1df1cbcec6c502b8ce266e4007ea",
+  "unrouted_sha256": "0b89c58168f5b656ffe825445fd7b1212c4ca09a446b7fa64c4dadd692a0c43f"
+}

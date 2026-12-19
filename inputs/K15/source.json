@@ -1,0 +1,11 @@
+{
+  "id": "K15",
+  "name": "Jetson-Nano",
+  "repo": "antmicro/jetson-nano-baseboard",
+  "commit": "d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3",
+  "source_path": "jetson-nano-baseboard.kicad_pcb",
+  "source_url": "https://github.com/antmicro/jetson-nano-baseboard/blob/d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3/jetson-nano-baseboard.kicad_pcb",
+  "license": "Apache-2.0",
+  "original_sha256": "8fc7b361091f1ab5b2026f65fc0c0ea42e16caa705cd52e63c3c48e6ba887252",
+  "unrouted_sha256": "04ed70f2eaf87644faaf735c3574d387a7b8c78d372d5933738d7f41cf6097b7"
+}

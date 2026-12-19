@@ -1,0 +1,11 @@
+{
+  "id": "K13",
+  "name": "DC-SCM-Breakout",
+  "repo": "antmicro/dc-scm-breakout-board",
+  "commit": "73d3b20d06b2cf7f2ef10166731b3319ff2e2a21",
+  "source_path": "dc-scm-breakout-board.kicad_pcb",
+  "source_url": "https://github.com/antmicro/dc-scm-breakout-board/blob/73d3b20d06b2cf7f2ef10166731b3319ff2e2a21/dc-scm-breakout-board.kicad_pcb",
+  "license": "Apache-2.0",
+  "original_sha256": "1cf6a16c260a6e2690100376c7e2082cb00d542f29aa1908a97ec4610b715525",
+  "unrouted_sha256": "46dd784a69ef9e5a8f405e79396a0600473b8c315a7d1b81de837474943aeb48"
+}

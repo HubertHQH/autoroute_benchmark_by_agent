@@ -1,0 +1,11 @@
+{
+  "id": "K09",
+  "name": "Opera-Cake",
+  "repo": "greatscottgadgets/hackrf",
+  "commit": "468c5d93b66032c892c95bbf9ff15ff1b803e84f",
+  "source_path": "hardware/operacake/operacake.kicad_pcb",
+  "source_url": "https://github.com/greatscottgadgets/hackrf/blob/468c5d93b66032c892c95bbf9ff15ff1b803e84f/hardware/operacake/operacake.kicad_pcb",
+  "license": "GPL-2.0-or-later",
+  "original_sha256": "243bd103d6717d4503ad5b4366a784abc4c7194ed0dce51dc7d13506d680cc6e",
+  "unrouted_sha256": "821f302d21787c401c9dd9980c3d10422240548dc8c50b07d46d45ba5f901aa6"
+}

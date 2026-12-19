@@ -1,0 +1,11 @@
+{
+  "id": "K05",
+  "name": "RoyalBlue54L-Feather",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb",
+  "license": "CERN-OHL-P-2.0",
+  "original_sha256": "535dbe212f43a8bab12b23277e176a94ac9694177258af2981c0e7b08e4b7252",
+  "unrouted_sha256": "9add8d3279ec3e4bce172549d50fcbc055eb4f4f40fe6c6a72c242d97f764042"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "K04",
+  "name": "Interface-Board",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/interf_u/interf_u.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/interf_u/interf_u.kicad_pcb",
+  "license": "GPL-3.0 (repository default; no separate demo license found)",
+  "original_sha256": "a740ce7fde77ab6af191e23ece21e57d36bb3c29325879248520dcd9ab47b57e",
+  "unrouted_sha256": "ee3b1e9d5339101f72df3330981810319c54efac2926bfbdb8e0cec746c59bc4"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "K17",
+  "name": "ButterStick",
+  "repo": "butterstick-fpga/butterstick-hardware",
+  "commit": "0694ddfa9824a07f0c6c6981186e45f80187659c",
+  "source_path": "hardware/ButterStick_r1.0/ButterStick.kicad_pcb",
+  "source_url": "https://github.com/butterstick-fpga/butterstick-hardware/blob/0694ddfa9824a07f0c6c6981186e45f80187659c/hardware/ButterStick_r1.0/ButterStick.kicad_pcb",
+  "license": "CERN-OHL-1.2",
+  "original_sha256": "2b25f3efcf32b8687f18ddfea6ccf379134ebd4b4e4285b92e126215a59aeeef",
+  "unrouted_sha256": "a920a8a31b79252dda53b14d425061d202a205fbe79e1a1838b0a44af317ebdc"
+}

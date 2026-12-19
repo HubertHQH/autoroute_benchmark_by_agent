@@ -1,0 +1,11 @@
+{
+  "id": "K25",
+  "name": "Glasgow-RevD1",
+  "repo": "glasgowembedded/glasgow",
+  "commit": "d51713b2141bba7958a073e99166ad01f5024c42",
+  "source_path": "hardware/boards/glasgow/revD1/glasgow.kicad_pcb",
+  "source_url": "https://github.com/glasgowembedded/glasgow/blob/d51713b2141bba7958a073e99166ad01f5024c42/hardware/boards/glasgow/revD1/glasgow.kicad_pcb",
+  "license": "0BSD / Apache-2.0; see source notices",
+  "original_sha256": "f7dbdc27da4b32462d983d23b45b5c057f2a1cee0fc35c2cf1eac166f7793737",
+  "unrouted_sha256": "9a75bed34906cacaab487c70842a51e4e1999467bfb39cea855c0e4aa6ec435b"
+}

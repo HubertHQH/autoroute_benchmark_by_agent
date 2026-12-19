@@ -1,0 +1,11 @@
+{
+  "id": "K30",
+  "name": "Amiga-4000",
+  "repo": "Acill/A4000RevB",
+  "commit": "29e62e22161f21df3298584f144a6b01f467d6ce",
+  "source_path": "Kicad/A4k-Replica-Acill.kicad_pcb",
+  "source_url": "https://github.com/Acill/A4000RevB/blob/29e62e22161f21df3298584f144a6b01f467d6ce/Kicad/A4k-Replica-Acill.kicad_pcb",
+  "license": "GPL-3.0",
+  "original_sha256": "4155ef7a00132b9eea8feed87b3504cc958765ecd263edc102177ac43f24300b",
+  "unrouted_sha256": "a94b69767c3a75f3640efd8d03de604d0a8c4ebaea4ec991a99d4fb5c9d18742"
+}

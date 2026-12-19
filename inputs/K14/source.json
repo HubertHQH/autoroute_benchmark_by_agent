@@ -1,0 +1,11 @@
+{
+  "id": "K14",
+  "name": "CIAA-NXP",
+  "repo": "CIAA/Hardware",
+  "commit": "56628522c5cbf4ddb43a98f4a7d21a2166f5147e",
+  "source_path": "PCB/NXP/ciaa-nxp.kicad_pcb",
+  "source_url": "https://github.com/CIAA/Hardware/blob/56628522c5cbf4ddb43a98f4a7d21a2166f5147e/PCB/NXP/ciaa-nxp.kicad_pcb",
+  "license": "CIAA Project Hardware License (BSD-style)",
+  "original_sha256": "2c18689be0e1f13f9649c13fe395abd0d94b476af89a9884db3e5ba9a39208be",
+  "unrouted_sha256": "fe8353984036e4037236e0076e383cffbd332f26f20a73a8a9e418656e739759"
+}

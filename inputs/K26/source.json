@@ -1,0 +1,11 @@
+{
+  "id": "K26",
+  "name": "RDIMM-DDR4",
+  "repo": "antmicro/rdimm-ddr4-tester",
+  "commit": "e7c85ebc9eb35645a6c467b0362270a5792d2726",
+  "source_path": "data-center-rdimm-ddr4-tester.kicad_pcb",
+  "source_url": "https://github.com/antmicro/rdimm-ddr4-tester/blob/e7c85ebc9eb35645a6c467b0362270a5792d2726/data-center-rdimm-ddr4-tester.kicad_pcb",
+  "license": "Apache-2.0",
+  "original_sha256": "de397b73b29dec7a4f3e44868bc6abfed0f3be6622e27395ab272d0d0eae6b79",
+  "unrouted_sha256": "7c9f003a1f8ee9f56e6cfb9d0abd8624cf3bba0c3596759043fc6df9b7204cb5"
+}

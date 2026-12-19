@@ -1,0 +1,11 @@
+{
+  "id": "K08",
+  "name": "TinyTapeout-Demo",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/tiny_tapeout/tinytapeout-demo.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/tiny_tapeout/tinytapeout-demo.kicad_pcb",
+  "license": "Apache-2.0",
+  "original_sha256": "0d26bf9b6d561e32cf610d428541d6433e60b45e1838f34f73467e25b9144814",
+  "unrouted_sha256": "17053c910e77acbfdd19911e7b35ef2e0411625cf4cc35cc9bfe88dbfa77c90b"
+}

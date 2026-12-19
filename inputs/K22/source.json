@@ -1,0 +1,11 @@
+{
+  "id": "K22",
+  "name": "SODIMM-DDR5",
+  "repo": "antmicro/sodimm-ddr5-tester",
+  "commit": "05b265a75b87d63862323082bfdcb62949d22647",
+  "source_path": "sodimm-ddr5-tester.kicad_pcb",
+  "source_url": "https://github.com/antmicro/sodimm-ddr5-tester/blob/05b265a75b87d63862323082bfdcb62949d22647/sodimm-ddr5-tester.kicad_pcb",
+  "license": "Apache-2.0",
+  "original_sha256": "6808d7b01dd8b5896b0a920ff73b11bf673f59eeb4d709babf0770d8aa2a1904",
+  "unrouted_sha256": "e01ebdc505e4a3a7b6a440e5bb1624e74ce28fdcd48bf88ef4a0864fab2056c2"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "K12",
+  "name": "ULX3S",
+  "repo": "emard/ulx3s",
+  "commit": "6a92cec6b177191c5b0f80e260013a1f8ec147dd",
+  "source_path": "ulx3s.kicad_pcb",
+  "source_url": "https://github.com/emard/ulx3s/blob/6a92cec6b177191c5b0f80e260013a1f8ec147dd/ulx3s.kicad_pcb",
+  "license": "MIT with logo-retention condition",
+  "original_sha256": "1172f7b0fc262422bab01c62fb4dc84f16d9f1ea8902dc6fe2da859bba9035fc",
+  "unrouted_sha256": "e6407e9a3920876a3311fa8870739444a198a1250b9e9855218d39673db6a063"
+}

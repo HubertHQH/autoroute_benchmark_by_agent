@@ -1,0 +1,11 @@
+{
+  "id": "K02",
+  "name": "Complex-Hierarchy",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/complex_hierarchy/complex_hierarchy.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/complex_hierarchy/complex_hierarchy.kicad_pcb",
+  "license": "GPL-3.0 (repository default; no separate demo license found)",
+  "original_sha256": "d5f4162d4c766448832723d139f9e0fcb88a17c82340f10f6f6dc6c2042f0d69",
+  "unrouted_sha256": "0f37ee40f8ec301f4d831e7c8266fb472a47171e0355b820d9367bc662f5910f"
+}

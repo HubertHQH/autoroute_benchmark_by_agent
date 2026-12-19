@@ -1,0 +1,11 @@
+{
+  "id": "K01",
+  "name": "ECC83-Tube-Amplifier",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/ecc83/ecc83-pp.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/ecc83/ecc83-pp.kicad_pcb",
+  "license": "GPL-3.0 (repository default; no separate demo license found)",
+  "original_sha256": "0ab45f4f8c90ac877e3313a1888d875107f2be3fc2b2f40cfb7927873b35260c",
+  "unrouted_sha256": "6d10579e05b73901cfa99ba7436903d4bcadbaf28c0e7d05bf8e5fe8ea0cc768"
+}

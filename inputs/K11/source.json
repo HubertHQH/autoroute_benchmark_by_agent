@@ -1,0 +1,11 @@
+{
+  "id": "K11",
+  "name": "Neapolitan",
+  "repo": "greatscottgadgets/hackrf",
+  "commit": "468c5d93b66032c892c95bbf9ff15ff1b803e84f",
+  "source_path": "hardware/neapolitan/neapolitan.kicad_pcb",
+  "source_url": "https://github.com/greatscottgadgets/hackrf/blob/468c5d93b66032c892c95bbf9ff15ff1b803e84f/hardware/neapolitan/neapolitan.kicad_pcb",
+  "license": "GPL-2.0-or-later",
+  "original_sha256": "d0e3ed85607eaa1046486a21eaece763a3a68b719ac86361337496c85986675d",
+  "unrouted_sha256": "9d103bbeca6523c467795d7fe8c33ec8e6e02b1ff0e95988944b44c351d17da8"
+}

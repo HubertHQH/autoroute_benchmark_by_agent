@@ -1,0 +1,11 @@
+{
+  "id": "K06",
+  "name": "MPPT-Solar-Charger",
+  "repo": "LibreSolar/mppt-2420-lc",
+  "commit": "c2211beb366b2b2f91e949e676a9cac4f9a408d9",
+  "source_path": "MPPT_charger_20A.kicad_pcb",
+  "source_url": "https://github.com/LibreSolar/mppt-2420-lc/blob/c2211beb366b2b2f91e949e676a9cac4f9a408d9/MPPT_charger_20A.kicad_pcb",
+  "license": "CC-BY-SA-4.0",
+  "original_sha256": "0ce214ea33c56f232627222a363d2202e894525c8faf276071362cbc3c206866",
+  "unrouted_sha256": "46772ae6f73659b1f5caaa762e891e7d6855b27911803b43350d55575c704fa3"
+}

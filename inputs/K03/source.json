@@ -1,0 +1,11 @@
+{
+  "id": "K03",
+  "name": "PIC-Programmer",
+  "repo": "KiCad/kicad-source-mirror",
+  "commit": "4f9d8ba1921a861d9869d04a6163b69982278e21",
+  "source_path": "demos/pic_programmer/pic_programmer.kicad_pcb",
+  "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/4f9d8ba1921a861d9869d04a6163b69982278e21/demos/pic_programmer/pic_programmer.kicad_pcb",
+  "license": "GPL-3.0 (repository default; no separate demo license found)",
+  "original_sha256": "1ca70b620506818eb0227e2863bbd573d1fec1672072dc43d0dbe8475e69c8fb",
+  "unrouted_sha256": "c5d91c6ebc213769b3ad05ec4bdd37c0ac3a0a34d2c82f5779643ac154f5d320"
+}

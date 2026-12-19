@@ -1,0 +1,11 @@
+{
+  "id": "K29",
+  "name": "Amiga-2000",
+  "repo": "rhaamo/kicad-amiga2000",
+  "commit": "6942ca4427a91b5769a3da3eabb28740eff7665f",
+  "source_path": "amiga2000.kicad_pcb",
+  "source_url": "https://github.com/rhaamo/kicad-amiga2000/blob/6942ca4427a91b5769a3da3eabb28740eff7665f/amiga2000.kicad_pcb",
+  "license": "CC0-1.0",
+  "original_sha256": "56aa033f3642bb39efd0bbdde69aeb5963a51eefd6a0e5e671454c5a495c79d1",
+  "unrouted_sha256": "0165e4ebdf069ba201a4605f672aac3ddfe84d16dabad5ab882e2dec742b59ba"
+}

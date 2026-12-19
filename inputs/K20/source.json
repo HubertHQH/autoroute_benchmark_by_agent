@@ -1,0 +1,11 @@
+{
+  "id": "K20",
+  "name": "TERES-A64",
+  "repo": "Olimex/DIY-LAPTOP",
+  "commit": "36193de48e5ff86c6fa309eb75bd450a9f88c4c7",
+  "source_path": "HARDWARE/A64-TERES/TERES-PCB1-A64-MAIN/Rev.C/TERES_PCB1-A64-MAIN_Rev.C.kicad_pcb",
+  "source_url": "https://github.com/Olimex/DIY-LAPTOP/blob/36193de48e5ff86c6fa309eb75bd450a9f88c4c7/HARDWARE/A64-TERES/TERES-PCB1-A64-MAIN/Rev.C/TERES_PCB1-A64-MAIN_Rev.C.kicad_pcb",
+  "license": "Apache-2.0",
+  "original_sha256": "7ba40451dc452f0bc74f8b9e1414a06b9174c18a39acc8b4c211567def7b9eae",
+  "unrouted_sha256": "955e98e59ac44ca738b7c0c590838b515d38fff56898b6cd2666a73e555cc9e8"
+}
