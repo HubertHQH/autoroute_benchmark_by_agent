@@ -57,3 +57,7 @@ A post hoc check matched 337 likely differential pairs across 12 of the 24 share
 - [Sessions](sessions.csv), [candidate verdicts](candidates.csv) and [verified ranks](verified.csv) document submissions and selection. Input tokens include cached tokens. Verification can overlap with agent work. Session duration and verification time should not be added together.
 - [Selected board structure](structure.csv) covers 120 checkpoints and 93 distinct submissions. After normalizing line endings and trailing whitespace, all preserved the input body and added only segments, vias or zones. This check cannot assess a zone's electrical purpose.
 - [Dimensions](dimensions.csv) gives rule minima and actual size distributions. [Matched pairs](matched_pairs.csv) lists absolute length differences in millimetres and combined via counts. [Environment](environment.json) records tool versions and original hashes.
+
+## Experiment files
+
+[Study](../articles/03/README.md) · [Offline report](report.html) · [Source notes](source/README.md) · [Net tables](nets/) · [Scored boards](boards/) · [Common prompt](PROMPT.md) · [Session code](source/boards/)

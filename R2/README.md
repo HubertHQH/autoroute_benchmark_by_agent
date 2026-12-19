@@ -26,3 +26,7 @@ Neither final group increased any reported error category relative to its own in
 ## Data
 
 [First-candidate controls](controls.csv) provide each board's grid and initial and optimized counts. [Per-board metrics](metrics.csv) contain the four comparison groups. The two R2 time columns repeat the board's cumulative search and elapsed time across variants. Count each board once when aggregating times.
+
+## Experiment files
+
+[Study](../articles/01/README.md) · [Offline report](report.html) · [Source notes](source/README.md) · [Net tables](nets/) · [Fixed boards](fixed/) · [Adaptive boards](adaptive/) · [Attempts](attempts.csv) · [Timings](timings.csv) · [Selection](selection.csv)

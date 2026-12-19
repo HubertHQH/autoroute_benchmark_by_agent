@@ -60,4 +60,21 @@ CSV files use UTF-8. Times within runs are seconds, dimensions are millimetres, 
 | [R3 summary](R3/summary.csv), [R4 summary](R4/summary.csv) and [paired differences](R4/paired.csv) | In R4 summaries, numeric series are agent minutes and `R3_` marks the frozen comparator. `reduction` is R3 minus R4 remaining connections. `full` and `clean` in the paired table are differences in board counts. |
 | [R3 environment](R3/environment.json) and [R4 environment](R4/environment.json) | Recorded tools and hashes of the original frozen files. These identify the original runs, including the original-language protocol and prompt. They do not hash the English reports. |
 
-The repository omits unrelated rounds, PCB paths and session identifiers. Some dictionary fields were converted to JSON and line endings normalized. The verification tables contain extracted ranks and timestamps. Verification checks consistency of these exports without replaying the model, executing the routers or independently inspecting PCB geometry. The original freeze hashes have no third-party timestamp or signature.
+The repository omits unrelated rounds, private session transcripts and machine-specific working directories. Some dictionary fields were converted to JSON and line endings normalized. The verification tables contain extracted ranks and timestamps. Verification checks consistency of these exports without replaying the model, executing the routers or independently inspecting PCB geometry. The original freeze hashes have no third-party timestamp or signature.
+
+## Reading the board and net tables
+
+The connection endpoint uses KiCad’s board-wide `GetUnconnectedCount(False)`. The [scorer](R3/source/engine/score.py) also visits pads on named nets and counts disjoint groups of connected pads. On a net, the open count is the number of these groups minus one. These two procedures can give different totals. Keep the board count for CCR and the target-net checks for NCR.
+
+| Example | Board count | Sum of per-net opens |
+|---|---:|---:|
+| K07 input | 387 | 381 |
+| K27 human reference | 7 | 4 |
+| K30 human reference | 712 | 706 |
+| K30 R3 at 60 min | 505 | 504 |
+| K30 R4 at 5 min | 639 | 636 |
+| K30 R4 at 15 min | 168 | 167 |
+
+The [R2](R2/nets/), [R3](R3/nets/) and [R4](R4/nets/) tables preserve the exported values. Some net names have an apostrophe prefix for spreadsheet import, for example `'+3V3`. R4's `R3_open` and related fields refer to the frozen one-hour result. The four numeric prefixes refer to the independent agent. R3's four numeric prefixes refer to the frozen router.
+
+[File verification](verify_files.py) independently tallies target and completed nets and the critical subset from the exports. This checks the published counts without rerunning KiCad or revalidating pad geometry. For R2 the published manifest identifies the archived selections. The R3 and R4 metrics also carry original board and project digests.

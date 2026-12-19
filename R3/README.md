@@ -47,3 +47,7 @@ Of 199 attempts, 183 passed verification, 12 were rejected and four ended in exc
 [Attempts and timings](attempts.csv) · [Verified ranks](verified.csv) · [Board metrics](metrics.csv) · [Summary](summary.csv)
 
 Search time includes grid generation and planning. The `run_wall_s` value is repeated across checkpoints and should be counted once per board.
+
+## Experiment files
+
+[Study](../articles/02/README.md) · [Offline report](report.html) · [Source notes](source/README.md) · [Net tables](nets/) · [Scored boards](boards/) · [Legacy migration](migrated.csv) · [K10 rechecks](repeat.csv)

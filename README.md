@@ -4,6 +4,39 @@ How much of a placed PCB can an agent route in one hour? On 30 KiCad projects, *
 
 This repository compares three ways of using GPT-6.3 Astra for routing. [R2](R2/README.md) allowed board-specific tuning, [R3](R3/README.md) ran a frozen program, and [R4](R4/README.md) gave a fresh agent session one board at a time. The archived human layouts provide an untimed reference.
 
+## Read the studies
+
+| Round | Read on GitHub | Other formats |
+|---|---|---|
+| R2 | [What 19 micrometres tell us about PCB autorouting](articles/01/README.md) | [PDF](articles/01/article.pdf) · [HTML](articles/01/index.html) |
+| R3 | [How reliably can an LLM-written router finish a board?](articles/02/README.md) | [PDF](articles/02/article.pdf) · [HTML](articles/02/index.html) |
+| R4 | [How complex a PCB can an independent LLM agent route in an hour?](articles/03/README.md) | [PDF](articles/03/article.pdf) · [HTML](articles/03/index.html) |
+
+## Explore the boards offline
+
+[Download the repository ZIP](https://github.com/HubertHQH/autoroute_benchmark_by_agent/archive/refs/heads/main.zip) and extract the entire directory, or make a shallow clone. Allow about 2 GB for the extracted files, plus space for the download or Git history.
+
+```sh
+git clone --depth 1 https://github.com/HubertHQH/autoroute_benchmark_by_agent.git
+```
+
+Open [index.html](index.html) locally in a modern browser. The GitHub file view shows HTML source. Keep the folders together so the reports can open the comparison viewers. No web server, package installation or model access is required.
+
+- Choose a board in the dashboard or open the [K20 viewer](viewer/K20/index.html?source=0&other=1&net=S0SDQ2). Compare two versions, zoom together, isolate a layer or search for a net.
+- Open the [R2](R2/report.html), [R3](R3/report.html) or [R4](R4/report.html) report to follow individual attempts and inspect the recorded results.
+- For precise measurements, open the KiCad files with their companion project settings. The viewers use simplified geometry. They omit filled copper and cannot replace refill, DRC or electrical review.
+
+| Files | What is included |
+|---|---|
+| [K01–K30](inputs/README.md) | Thirty original unrouted boards, matching project files, upstream revisions, notices and license information |
+| [R2 fixed](R2/fixed/) · [R2 adaptive](R2/adaptive/) | Two selections per board, with the effective rules |
+| [R3 boards](R3/boards/) · [R4 boards](R4/boards/) | Final scored files, including the retained K10 input in R3 |
+| [Board file index](files.csv) | Relative paths for all 150 PCB files |
+| [R2 source](R2/source/) · [R3 source](R3/source/) · [R4 source](R4/source/) | Routing code, experiment scripts and historical dependencies documented by round |
+| [Research data](articles/evidence/) | Selected paths, power and ground connections, timing-group lengths and pad geometry behind the figures |
+
+The study text, charts and reports are in English. Original CAD data and upstream notices retain their source languages. Consult each project's [terms and attribution](inputs/README.md) before reuse. The same source designs underlie the routed derivatives.
+
 ## Final results
 
 Each row covers the same 30 boards, with 36,646 initial connections and 10,423 target nets. **Full** means zero remaining connections. **Clean** requires both full connectivity and zero reported DRC errors. Completion rates pool counts across boards.
@@ -46,4 +79,12 @@ With Python 3.10 or later, run the following from the repository root. No packag
 python verify.py
 ```
 
-The [verification script](verify.py) recomputes the summary from board-level counts, replays both timed selections and checks the paired comparisons. See the [data guide](METHODS.md#data-guide) for column definitions and scope. The publication contains measurements and English descriptions of the experiments. Original PCB files, private session transcripts and local working directories are excluded. The published tables support an audit of the reported scores. Repeating the routing and KiCad checks requires the original projects and execution environment.
+The [verification script](verify.py) recomputes the summary from board-level counts, replays both timed selections and checks the paired comparisons. See the [data guide](METHODS.md#data-guide) for column definitions and scope.
+
+The [file verifier](verify_files.py) checks SHA-256 manifests, compares input and timed output hashes with the score tables and checks net counts against the per-net exports. It reads the full checkout.
+
+```sh
+python verify_files.py
+```
+
+This archive includes the scored selections, process records, checkpoint metrics and viewer data. Intermediate PCB submissions and the original human PCB files are outside the download. The human comparisons use archived measurements and geometry. Private transcripts, machine caches and local build products are omitted. The routing code records the experiment and may require the original Windows and KiCad setup, paths and intermediate data to run. Read the source notes before executing it.
