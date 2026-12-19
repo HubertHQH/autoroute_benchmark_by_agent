@@ -1,0 +1,1763 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {
+        "apply_defaults_to_fp_barcodes": false,
+        "apply_defaults_to_fp_dimensions": false,
+        "apply_defaults_to_fp_fields": false,
+        "apply_defaults_to_fp_shapes": false,
+        "apply_defaults_to_fp_text": false,
+        "board_outline_line_width": 0.05,
+        "copper_line_width": 0.2,
+        "copper_text_italic": false,
+        "copper_text_size_h": 1.5,
+        "copper_text_size_v": 1.5,
+        "copper_text_thickness": 0.3,
+        "copper_text_upright": false,
+        "courtyard_line_width": 0.05,
+        "dimension_precision": 4,
+        "dimension_units": 3,
+        "dimensions": {
+          "arrow_length": 1270000,
+          "extension_offset": 500000,
+          "keep_text_aligned": true,
+          "suppress_zeroes": true,
+          "text_position": 0,
+          "units_format": 0
+        },
+        "fab_line_width": 0.1,
+        "fab_text_italic": false,
+        "fab_text_size_h": 1.0,
+        "fab_text_size_v": 1.0,
+        "fab_text_thickness": 0.15,
+        "fab_text_upright": false,
+        "other_line_width": 0.1,
+        "other_text_italic": false,
+        "other_text_size_h": 1.0,
+        "other_text_size_v": 1.0,
+        "other_text_thickness": 0.15,
+        "other_text_upright": false,
+        "pads": {
+          "drill": 0.0,
+          "height": 0.64,
+          "width": 0.59
+        },
+        "silk_line_width": 0.12,
+        "silk_text_italic": false,
+        "silk_text_size_h": 0.7,
+        "silk_text_size_v": 0.7,
+        "silk_text_thickness": 0.15,
+        "silk_text_upright": false,
+        "zones": {
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.2,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 2,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
+        }
+      },
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        },
+        {
+          "gap": 0.4,
+          "via_gap": 0.0,
+          "width": 0.125
+        }
+      ],
+      "drc_exclusions": [
+        [
+          "courtyards_overlap|104244000|67177000|86fe8c5a-5590-4987-b372-3882337156cf|c5a83dd4-ca98-45f0-ba14-594207c81471",
+          ""
+        ],
+        [
+          "courtyards_overlap|104245000|73529000|5a6052c0-c123-40da-9de7-6f6a08e5b232|c5a83dd4-ca98-45f0-ba14-594207c81471",
+          ""
+        ],
+        [
+          "courtyards_overlap|72245000|67177000|c2785d7e-a022-47d1-9db6-ecd512bd35d3|e3042e8b-31de-4773-b4f5-36a8984908c2",
+          ""
+        ],
+        [
+          "courtyards_overlap|72245000|73529000|4c2a2fdb-14e7-4f7e-842e-602df79421e0|c2785d7e-a022-47d1-9db6-ecd512bd35d3",
+          ""
+        ],
+        [
+          "courtyards_overlap|72245000|79891000|0cbb6676-11e8-435c-b4c0-291988aa4c43|4c2a2fdb-14e7-4f7e-842e-602df79421e0",
+          ""
+        ],
+        [
+          "silk_edge_clearance|113705000|120000000|f4d11800-6111-4041-a077-3602844f1bc9|92f78659-b9a3-4f58-b985-59da2ed25c20",
+          ""
+        ],
+        [
+          "silk_edge_clearance|127055000|120000000|f4d11800-6111-4041-a077-3602844f1bc9|02ec1f5c-7844-4b48-8ca2-d09da0dcc703",
+          ""
+        ],
+        [
+          "silk_over_copper|93442168|60600000|6e7775c8-3d0b-481f-ad51-e4c9e870b1b2|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_overlap|102800000|67308000|71053c15-efa7-491f-a3ab-9820a9afac03|e6db425b-5172-400c-b9f1-2309208edba5",
+          ""
+        ],
+        [
+          "silk_overlap|102801000|67308000|206fa862-7708-4f7c-bca4-20639d1ec9c0|e6db425b-5172-400c-b9f1-2309208edba5",
+          ""
+        ],
+        [
+          "silk_overlap|102801000|67554000|206fa862-7708-4f7c-bca4-20639d1ec9c0|54e01efb-08f8-45df-b904-9bd54c1c2ecd",
+          ""
+        ],
+        [
+          "silk_overlap|102801000|73660000|211bc712-f27f-4541-b7d1-a10736ff6164|d1a3d90b-6b9a-4ed8-9cd8-fd5019991516",
+          ""
+        ],
+        [
+          "silk_overlap|102801000|73782500|516c0f63-7ef9-49ee-a4db-cac81fbe5d9c|d1a3d90b-6b9a-4ed8-9cd8-fd5019991516",
+          ""
+        ],
+        [
+          "silk_overlap|102801000|73905000|3af5d074-6cb6-4152-9901-b5035e1e222c|516c0f63-7ef9-49ee-a4db-cac81fbe5d9c",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|67308000|46af72a0-88da-4542-81f7-9b5080c08645|e599e964-c9f0-4117-8038-32b95e2cfafe",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|67430500|46af72a0-88da-4542-81f7-9b5080c08645|be7b488b-88d5-4a85-9598-b82e5a1672a7",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|67553000|92895255-0000-4b6b-9292-b655061c87ac|be7b488b-88d5-4a85-9598-b82e5a1672a7",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|73660000|0e98d9c7-df5f-4e19-b367-0468b0d2974e|c9f615d1-4825-48f1-a30f-f21afd7b45a5",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|73782500|18275a4f-47d9-43c3-a763-8b2c2b4d059d|c9f615d1-4825-48f1-a30f-f21afd7b45a5",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|73905000|18275a4f-47d9-43c3-a763-8b2c2b4d059d|c22006cf-c4c1-4d74-8452-58fbce0257bf",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|80076000|3d31d5e4-ee1e-432e-a96e-14ab309ee95e|54cff06e-dfcd-4d9f-aa93-ada1b1f744c6",
+          ""
+        ],
+        [
+          "silk_overlap|67200000|80076000|3d31d5e4-ee1e-432e-a96e-14ab309ee95e|dcba0fd1-5d0a-42c0-b94f-ccc477b09534",
+          ""
+        ],
+        [
+          "silk_overlap|67235000|80257000|25ab0ae7-7b40-4f68-b8d5-579c2f3544ba|54cff06e-dfcd-4d9f-aa93-ada1b1f744c6",
+          ""
+        ],
+        [
+          "silk_overlap|70765000|80076000|3f7760d3-e7bb-4e25-a649-f7641f74efc5|a64597e4-2c68-42c1-a8d2-e0322649de94",
+          ""
+        ],
+        [
+          "silk_overlap|70765000|80257000|0e70d748-c8eb-4c9c-929c-6918879df437|3f7760d3-e7bb-4e25-a649-f7641f74efc5",
+          ""
+        ],
+        [
+          "silk_overlap|70801000|67308000|06238a10-cdb5-40b0-b621-fad7eeea356f|ba0890fb-782b-428a-b22c-333853c14688",
+          ""
+        ],
+        [
+          "silk_overlap|70801000|67430500|06238a10-cdb5-40b0-b621-fad7eeea356f|e70a0ee3-5dc8-4880-815a-2ea6309aecf4",
+          ""
+        ],
+        [
+          "silk_overlap|70801000|67553000|7a56eed4-4ffb-40f8-8a75-1c0ccf0ea650|e70a0ee3-5dc8-4880-815a-2ea6309aecf4",
+          ""
+        ],
+        [
+          "silk_overlap|70801000|73660000|a566a498-de0f-4418-a1c7-a98802b3ed79|dc863aeb-976a-4e5e-9402-7080cbdb1517",
+          ""
+        ],
+        [
+          "silk_overlap|70801000|73782500|0dbcc3c7-c1d9-4dcb-ab8b-94268b90389c|dc863aeb-976a-4e5e-9402-7080cbdb1517",
+          ""
+        ],
+        [
+          "silk_overlap|70801000|73905000|0dbcc3c7-c1d9-4dcb-ab8b-94268b90389c|2f5485dc-0458-4c04-b4b9-d998952312b5",
+          ""
+        ],
+        [
+          "silk_overlap|70801000|80076000|a64597e4-2c68-42c1-a8d2-e0322649de94|dcba0fd1-5d0a-42c0-b94f-ccc477b09534",
+          ""
+        ],
+        [
+          "silk_overlap|99200000|67308000|4079e03e-3d9e-4572-b009-484f635fff45|bc70dd12-3eda-4133-a203-6dbfaacf92dd",
+          ""
+        ],
+        [
+          "silk_overlap|99200000|67308000|996fc362-deff-4432-8bf9-de3dbd77282d|bc70dd12-3eda-4133-a203-6dbfaacf92dd",
+          ""
+        ],
+        [
+          "silk_overlap|99200000|67554000|4079e03e-3d9e-4572-b009-484f635fff45|fd68c9ba-d5b5-4161-8089-a0e0e3f7be03",
+          ""
+        ],
+        [
+          "silk_overlap|99200000|73660000|00558ecb-f4b5-4c31-80dd-f122842d005f|22f1fe8a-326a-4621-be27-80ccd38dea3f",
+          ""
+        ],
+        [
+          "silk_overlap|99200000|73782500|00558ecb-f4b5-4c31-80dd-f122842d005f|1c3d9a5a-aa8c-4a91-a877-8fc32ff8c85c",
+          ""
+        ],
+        [
+          "silk_overlap|99200000|73905000|1c3d9a5a-aa8c-4a91-a877-8fc32ff8c85c|a677954d-f2cb-44f2-817b-4c253c075ac8",
+          ""
+        ]
+      ],
+      "meta": {
+        "filename": "board_design_settings.json",
+        "version": 2
+      },
+      "rule_severities": {
+        "annular_width": "error",
+        "clearance": "error",
+        "connection_width": "warning",
+        "copper_edge_clearance": "error",
+        "copper_sliver": "warning",
+        "courtyards_overlap": "error",
+        "creepage": "error",
+        "diff_pair_gap_out_of_range": "error",
+        "diff_pair_uncoupled_length_too_long": "error",
+        "drill_out_of_range": "error",
+        "duplicate_footprints": "warning",
+        "extra_footprint": "warning",
+        "footprint": "error",
+        "footprint_filters_mismatch": "ignore",
+        "footprint_symbol_field_mismatch": "warning",
+        "footprint_symbol_mismatch": "warning",
+        "footprint_type_mismatch": "ignore",
+        "hole_clearance": "error",
+        "hole_to_hole": "error",
+        "holes_co_located": "error",
+        "invalid_outline": "error",
+        "isolated_copper": "warning",
+        "item_on_disabled_layer": "error",
+        "items_not_allowed": "error",
+        "length_out_of_range": "error",
+        "lib_footprint_issues": "warning",
+        "lib_footprint_mismatch": "ignore",
+        "malformed_courtyard": "error",
+        "microvia_drill_out_of_range": "error",
+        "mirrored_text_on_front_layer": "warning",
+        "missing_courtyard": "warning",
+        "missing_footprint": "warning",
+        "missing_tuning_profile": "warning",
+        "net_conflict": "warning",
+        "nonmirrored_text_on_back_layer": "warning",
+        "npth_inside_courtyard": "warning",
+        "padstack": "error",
+        "pth_inside_courtyard": "warning",
+        "shorting_items": "error",
+        "silk_edge_clearance": "warning",
+        "silk_over_copper": "warning",
+        "silk_overlap": "warning",
+        "skew_out_of_range": "error",
+        "solder_mask_bridge": "error",
+        "starved_thermal": "error",
+        "text_height": "warning",
+        "text_on_edge_cuts": "error",
+        "text_thickness": "warning",
+        "through_hole_pad_without_hole": "error",
+        "too_many_vias": "error",
+        "track_angle": "error",
+        "track_dangling": "warning",
+        "track_not_centered_on_via": "ignore",
+        "track_on_post_machined_layer": "error",
+        "track_segment_length": "error",
+        "track_width": "error",
+        "tracks_crossing": "error",
+        "tuning_profile_track_geometries": "ignore",
+        "unconnected_items": "error",
+        "unresolved_variable": "error",
+        "via_dangling": "warning",
+        "zones_intersect": "error"
+      },
+      "rule_severitieslegacy_courtyards_overlap": true,
+      "rule_severitieslegacy_no_courtyard_defined": false,
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.125,
+        "min_connection": 0.0,
+        "min_copper_edge_clearance": 0.05,
+        "min_groove_width": 0.0,
+        "min_hole_clearance": 0.125,
+        "min_hole_to_hole": 0.25,
+        "min_microvia_diameter": 0.2,
+        "min_microvia_drill": 0.1,
+        "min_resolved_spokes": 1,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.7,
+        "min_text_thickness": 0.1,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.1,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.45,
+        "solder_mask_to_copper_clearance": 0.0,
+        "use_height_for_length_calcs": true
+      },
+      "teardrop_options": [
+        {
+          "td_onpthpad": false,
+          "td_onroundshapesonly": false,
+          "td_onsmdpad": true,
+          "td_ontrackend": false,
+          "td_onvia": true
+        }
+      ],
+      "teardrop_parameters": [
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_round_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_rect_shape",
+          "td_width_to_size_filter_ratio": 0.9
+        },
+        {
+          "td_allow_use_two_tracks": true,
+          "td_curve_segcount": 0,
+          "td_height_ratio": 1.0,
+          "td_length_ratio": 0.5,
+          "td_maxheight": 2.0,
+          "td_maxlen": 1.0,
+          "td_on_pad_in_zone": false,
+          "td_target_name": "td_track_end",
+          "td_width_to_size_filter_ratio": 0.9
+        }
+      ],
+      "track_widths": [
+        0.0,
+        0.15,
+        0.2,
+        0.3,
+        0.5,
+        1.0
+      ],
+      "tuning_pattern_settings": {
+        "diff_pair_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 1.0
+        },
+        "diff_pair_skew_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        },
+        "single_track_defaults": {
+          "corner_radius_percentage": 80,
+          "corner_style": 1,
+          "max_amplitude": 1.0,
+          "min_amplitude": 0.2,
+          "single_sided": false,
+          "spacing": 0.6
+        }
+      },
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.55,
+          "drill": 0.2
+        }
+      ],
+      "zones_allow_external_fillets": false
+    },
+    "ipc2581": {
+      "bom_rev": "",
+      "dist": "",
+      "distpn": "",
+      "internal_id": "",
+      "mfg": "",
+      "mpn": "",
+      "sch_revision": "2.2.0"
+    },
+    "layer_pairs": [],
+    "layer_presets": [],
+    "viewports": []
+  },
+  "boards": [],
+  "component_class_settings": {
+    "assignments": [],
+    "meta": {
+      "version": 0
+    },
+    "sheet_component_classes": {
+      "enabled": false
+    }
+  },
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "erc": {
+    "erc_exclusions": [
+      [
+        "footprint_filter|3340100|2006600|3e5499fa-e9d6-475b-9d20-c10ccb7819ee|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
+      [
+        "four_way_junction|685800|1816100|3fe82dd7-b9a3-41c6-9f99-906be250892c|6632e320-3375-4e4d-aa1e-c564b7053184|/5d67ef28-5805-4f87-b722-2926dabf7f6e/7035b665-f2d3-47c4-a20e-44bf27c423fc||",
+        ""
+      ],
+      [
+        "four_way_junction|685800|1816100|3fe82dd7-b9a3-41c6-9f99-906be250892c|ae5959c9-7f5f-4a7f-acb5-dd2bc4cbe5b6|/5d67ef28-5805-4f87-b722-2926dabf7f6e/7035b665-f2d3-47c4-a20e-44bf27c423fc||",
+        ""
+      ],
+      [
+        "four_way_junction|698500|1498600|522eeaca-7f2d-4ccf-af42-e4d76e1c4660|f871623b-603a-43a9-8bce-2527b3dbd0a5|/5d67ef28-5805-4f87-b722-2926dabf7f6e/7035b665-f2d3-47c4-a20e-44bf27c423fc||",
+        ""
+      ],
+      [
+        "four_way_junction|698500|406400|168dbb51-2b15-4b9b-9334-a5646dcd288d|31907b45-2742-4933-b93b-36f8e2246fb3|/5d67ef28-5805-4f87-b722-2926dabf7f6e/7035b665-f2d3-47c4-a20e-44bf27c423fc||",
+        ""
+      ],
+      [
+        "four_way_junction|711200|736600|5fd2bcc3-9aa7-4871-86a8-760feafb18d3|fac1f6db-4619-41f4-ae56-655ccc95e637|/5d67ef28-5805-4f87-b722-2926dabf7f6e/7035b665-f2d3-47c4-a20e-44bf27c423fc||",
+        ""
+      ],
+      [
+        "multiple_net_names|1714500|1168400|18dc7c3a-d4b8-4f20-abb4-5070313efcdf|a1595de8-977c-4994-949c-d9b4fa1dad44|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800",
+        ""
+      ],
+      [
+        "multiple_net_names|1714500|1168400|b32fd7a5-0f04-4029-a0f1-4a7d9ee3d62e|a1595de8-977c-4994-949c-d9b4fa1dad44|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800",
+        ""
+      ],
+      [
+        "multiple_net_names|1714500|1168400|bf19e972-6222-4617-9dd6-79a43d32dc19|a1595de8-977c-4994-949c-d9b4fa1dad44|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800|/5d67ef28-5805-4f87-b722-2926dabf7f6e/6a40469a-13ae-4d69-8a2b-3c10ffcd9800",
+        ""
+      ]
+    ],
+    "meta": {
+      "version": 0
+    },
+    "pin_map": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "rule_severities": {
+      "bus_definition_conflict": "error",
+      "bus_entry_needed": "error",
+      "bus_to_bus_conflict": "error",
+      "bus_to_net_conflict": "error",
+      "different_unit_footprint": "error",
+      "different_unit_net": "error",
+      "duplicate_reference": "error",
+      "duplicate_sheet_names": "error",
+      "endpoint_off_grid": "warning",
+      "extra_units": "error",
+      "field_name_whitespace": "warning",
+      "footprint_filter": "warning",
+      "footprint_link_issues": "warning",
+      "four_way_junction": "warning",
+      "global_label_dangling": "error",
+      "ground_pin_not_ground": "warning",
+      "hier_label_mismatch": "error",
+      "isolated_pin_label": "warning",
+      "label_dangling": "error",
+      "label_multiple_wires": "warning",
+      "lib_symbol_issues": "warning",
+      "lib_symbol_mismatch": "warning",
+      "missing_bidi_pin": "warning",
+      "missing_input_pin": "warning",
+      "missing_power_pin": "error",
+      "missing_unit": "warning",
+      "multiple_net_names": "warning",
+      "net_not_bus_member": "warning",
+      "no_connect_connected": "error",
+      "no_connect_dangling": "warning",
+      "pin_not_connected": "error",
+      "pin_not_driven": "error",
+      "pin_to_pin": "ignore",
+      "power_pin_not_driven": "error",
+      "same_local_global_label": "error",
+      "similar_label_and_power": "warning",
+      "similar_labels": "warning",
+      "similar_power": "warning",
+      "simulation_model_issue": "ignore",
+      "single_global_label": "error",
+      "stacked_pin_name": "warning",
+      "unannotated": "error",
+      "unconnected_wire_endpoint": "warning",
+      "undefined_netclass": "error",
+      "unit_value_mismatch": "error",
+      "unresolved_variable": "error",
+      "wire_dangling": "error"
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "dc-scm-breakout-board.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.125,
+        "tuning_profile": "",
+        "via_diameter": 0.55,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.205,
+        "diff_pair_width": 0.155,
+        "line_style": 0,
+        "name": "100Ohm-diff",
+        "pcb_color": "rgb(204, 102, 0)",
+        "priority": 1,
+        "schematic_color": "rgb(204, 102, 0)",
+        "track_width": 0.155,
+        "tuning_profile": "",
+        "via_diameter": 0.55,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "50Ohm-se",
+        "pcb_color": "rgb(0, 132, 132)",
+        "priority": 3,
+        "schematic_color": "rgb(0, 132, 132)",
+        "track_width": 0.18,
+        "tuning_profile": "",
+        "via_diameter": 0.55,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.189,
+        "diff_pair_width": 0.203,
+        "line_style": 0,
+        "name": "85Ohm-diff",
+        "pcb_color": "rgb(132, 0, 132)",
+        "priority": 0,
+        "schematic_color": "rgb(132, 0, 132)",
+        "track_width": 0.203,
+        "tuning_profile": "",
+        "via_diameter": 0.55,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.196,
+        "diff_pair_width": 0.182,
+        "line_style": 0,
+        "name": "90Ohm-diff",
+        "pcb_color": "rgb(0, 0, 255)",
+        "priority": 2,
+        "schematic_color": "rgb(0, 0, 255)",
+        "track_width": 0.182,
+        "tuning_profile": "",
+        "via_diameter": 0.55,
+        "via_drill": 0.2,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "net_colors": {
+      "+12V": "rgb(94, 255, 0)",
+      "+3V3": "rgb(255, 0, 221)"
+    },
+    "netclass_assignments": {
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_0.CLK+": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_0.CLK-": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_0.PCIeREFCLK": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_0{PCIeREFCLK}": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_1.CLK+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_1.CLK-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_1.PCIeREFCLK": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_CLK_100M_1{PCIeREFCLK}": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.PCIE": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.RX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII.TX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE0_SGMII{PCIE}": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.PCIE": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.RX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1.TX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE1{PCIE}": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.RX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5.TX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_HPMROOT5{PCIE}": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.PCIE": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.RX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX0+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX0-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX1+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX1-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX2+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX2-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX3+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT.TX3-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC-SCM_PCIE_USB_SCMROOT{PCIE}": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.IO0": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.IO1": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.IO2": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.IO3": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.SCK": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.eSPI": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.~{ALERT0}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.~{CS0}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI.~{RESET}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_ESPI{eSPI}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.LTPI": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.RXCK+": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.RXCK-": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.RXD+": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.RXD-": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.TXCK+": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.TXCK-": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.TXD+": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI.TXD-": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_LTPI{LTPI}": [
+        "100Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.IO0": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.IO1": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.IO2": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.IO3": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.QSPI": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.SCK": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.~{CS0}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI.~{CS1}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_QSPI{QSPI}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_SPI_SCMCNTRL.DI": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_SPI_SCMCNTRL.DO": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_SPI_SCMCNTRL.SCK": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_SPI_SCMCNTRL.SPI": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_SPI_SCMCNTRL.~{CS0}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_SPI_SCMCNTRL.~{CS1}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_SPI_SCMCNTRL{SPI}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_TPM_SPI.DI": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_TPM_SPI.DO": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_TPM_SPI.SCK": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_TPM_SPI.SPI": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_TPM_SPI.~{CS0}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_TPM_SPI.~{CS1}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_TPM_SPI{SPI}": [
+        "50Ohm-se"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB1.D+": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB1.D-": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB1.USB": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB1{USB}": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB2.D+": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB2.D-": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB2.USB": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/DC_SCM_USB2{USB}": [
+        "90Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/HS+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/HS-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/HS4+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/HS4-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/HS5+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/HS5-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/SH+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/SH-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/SH4+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/SH4-": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/SH5+": [
+        "85Ohm-diff"
+      ],
+      "/DC-SCM 2.1 connector/SH5-": [
+        "85Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/CLK_100M_Gen.CLK+": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/CLK_100M_Gen.CLK-": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/CLK_100M_Gen{PCIeREFCLK}": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/CLK_MUX_1.CLK+": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/CLK_MUX_1.CLK-": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/CLK_MUX_1{PCIeREFCLK}": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/OCuLink_HPMROOT5_CLK.CLK+": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/OCuLink_HPMROOT5_CLK.CLK-": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/OCuLink_HPMROOT5_CLK{PCIeREFCLK}": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/OCuLink_HPMROOT_CLK.CLK+": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/OCuLink_HPMROOT_CLK.CLK-": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/OCuLink_HPMROOT_CLK{PCIeREFCLK}": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/genOut+": [
+        "100Ohm-diff"
+      ],
+      "/PCIE REFCLK mux/genOut-": [
+        "100Ohm-diff"
+      ],
+      "GND": [
+        "85Ohm-diff"
+      ]
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "90Ohm-diff",
+        "pattern": "*USB2*"
+      },
+      {
+        "netclass": "100Ohm-diff",
+        "pattern": "*LTPI*"
+      },
+      {
+        "netclass": "50Ohm-se",
+        "pattern": "*SPI*"
+      },
+      {
+        "netclass": "90Ohm-diff",
+        "pattern": "*Net-(U3-D*)"
+      },
+      {
+        "netclass": "90Ohm-diff",
+        "pattern": "*USB1*"
+      },
+      {
+        "netclass": "90Ohm-diff",
+        "pattern": "*FTDI_USB*"
+      }
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "",
+      "plot": "fab",
+      "pos_files": "",
+      "specctra_dsn": "",
+      "step": "",
+      "svg": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "annotate_start_num": 0,
+    "annotation": {
+      "method": 0,
+      "sort_order": 0
+    },
+    "bom_export_filename": "${PROJECTNAME}.csv",
+    "bom_fmt_presets": [],
+    "bom_fmt_settings": {
+      "field_delimiter": ",",
+      "keep_line_breaks": false,
+      "keep_tabs": false,
+      "name": "CSV",
+      "ref_delimiter": ",",
+      "ref_range_delimiter": "",
+      "string_delimiter": "\""
+    },
+    "bom_presets": [],
+    "bom_settings": {
+      "exclude_dnp": false,
+      "fields_ordered": [
+        {
+          "group_by": false,
+          "label": "Reference",
+          "name": "Reference",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Qty",
+          "name": "${QUANTITY}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Value",
+          "name": "Value",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "DNP",
+          "name": "${DNP}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Exclude from BOM",
+          "name": "${EXCLUDE_FROM_BOM}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Exclude from Board",
+          "name": "${EXCLUDE_FROM_BOARD}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Footprint",
+          "name": "Footprint",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Datasheet",
+          "name": "Datasheet",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Color",
+          "name": "Color",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Current",
+          "name": "Current",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Dielectric",
+          "name": "Dielectric",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "IMax",
+          "name": "IMax",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "ISat",
+          "name": "ISat",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "License",
+          "name": "License",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MPN",
+          "name": "MPN",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Max. Curr.",
+          "name": "Max. Curr.",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Size",
+          "name": "Size",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Tolerance",
+          "name": "Tolerance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Val",
+          "name": "Val",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Voltage",
+          "name": "Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Author",
+          "name": "Author",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Public",
+          "name": "Public",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "CLoad",
+          "name": "CLoad",
+          "show": false
+        }
+      ],
+      "filter_string": "",
+      "group_symbols": true,
+      "include_excluded_from_bom": true,
+      "name": "",
+      "sort_asc": true,
+      "sort_field": "Reference"
+    },
+    "bus_aliases": {
+      "DP": [
+        "TXD0-",
+        "TXD0+",
+        "TXD1-",
+        "TXD1+",
+        "TXD2-",
+        "TXD2+",
+        "TXD3-",
+        "TXD3+",
+        "HPD",
+        "AUX-",
+        "AUX+"
+      ],
+      "DSI": [
+        "D0+",
+        "D0-",
+        "D1+",
+        "D1-",
+        "D2+",
+        "D2-",
+        "D3+",
+        "D3-",
+        "CLK+",
+        "CLK-"
+      ],
+      "ETHERNET": [
+        "MDI0-",
+        "MDI0+",
+        "MDI1-",
+        "MDI1+",
+        "MDI2-",
+        "MDI2+",
+        "MDI3-",
+        "MDI3+"
+      ],
+      "I2C": [
+        "SCL",
+        "SDA"
+      ],
+      "I3C": [
+        "SCL",
+        "SDA"
+      ],
+      "JTAG": [
+        "TCK",
+        "TDO",
+        "TDI",
+        "TMS",
+        "TRST"
+      ],
+      "LTPI": [
+        "RXD-",
+        "RXD+",
+        "TXD-",
+        "TXD+",
+        "RXCK+",
+        "RXCK-",
+        "TXCK+",
+        "TXCK-"
+      ],
+      "NC-SI": [
+        "REF_CLK",
+        "CRS_DV",
+        "RXD[0..1]",
+        "TX_EN",
+        "TXD[0..1]"
+      ],
+      "PCIE": [
+        "RX0+",
+        "RX0-",
+        "TX0+",
+        "TX0-",
+        "RX1+",
+        "RX1-",
+        "TX1+",
+        "TX1-",
+        "RX2+",
+        "RX2-",
+        "TX2+",
+        "TX2-",
+        "RX3+",
+        "RX3-",
+        "TX3+",
+        "TX3-"
+      ],
+      "PCIeREFCLK": [
+        "CLK+",
+        "CLK-"
+      ],
+      "QSPI": [
+        "IO0",
+        "IO1",
+        "IO2",
+        "IO3",
+        "SCK",
+        "~{CS0}",
+        "~{CS1}"
+      ],
+      "RGMII": [
+        "TXD0",
+        "TXD1",
+        "TXD2",
+        "TXD3",
+        "RXD0",
+        "RXD1",
+        "RXD2",
+        "RXD3",
+        "TX_CLK",
+        "TX_CTL",
+        "RX_CTL",
+        "RX_CLK",
+        "MDIO",
+        "MDC"
+      ],
+      "SDIO": [
+        "DAT[0..7]",
+        "CMD",
+        "CLK",
+        "~{CD}",
+        "IOPWR",
+        "PWR_EN",
+        "WP",
+        "DS"
+      ],
+      "SGMII": [
+        "TX+",
+        "TX-",
+        "RX+",
+        "RX-"
+      ],
+      "SPI": [
+        "DO",
+        "DI",
+        "SCK",
+        "~{CS0}",
+        "~{CS1}"
+      ],
+      "STBY_1V8": [
+        "RDY",
+        "EN",
+        "~{RST_N}"
+      ],
+      "STBY_3V3": [
+        "RDY",
+        "EN",
+        "~{RST_N}"
+      ],
+      "UART": [
+        "RX",
+        "TX"
+      ],
+      "USB": [
+        "D+",
+        "D-"
+      ],
+      "USBSS": [
+        "RX+",
+        "RX-",
+        "TX+",
+        "TX-"
+      ],
+      "eSPI": [
+        "IO0",
+        "IO1",
+        "IO2",
+        "IO3",
+        "SCK",
+        "~{CS0}",
+        "~{ALERT0}",
+        "~{RESET}"
+      ]
+    },
+    "connection_grid_size": 50.0,
+    "drawing": {
+      "dashed_lines_dash_length_ratio": 12.0,
+      "dashed_lines_gap_length_ratio": 3.0,
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0,
+      "field_names": [],
+      "hop_over_size_choice": 0,
+      "intersheets_ref_own_page": false,
+      "intersheets_ref_prefix": "",
+      "intersheets_ref_short": false,
+      "intersheets_ref_show": false,
+      "intersheets_ref_suffix": "",
+      "junction_size_choice": 3,
+      "label_size_ratio": 0.25,
+      "operating_point_overlay_i_precision": 3,
+      "operating_point_overlay_i_range": "~A",
+      "operating_point_overlay_v_precision": 3,
+      "operating_point_overlay_v_range": "~V",
+      "overbar_offset_ratio": 1.23,
+      "pin_symbol_size": 0.0,
+      "text_offset_ratio": 0.08
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "meta": {
+      "version": 1
+    },
+    "net_format_name": "",
+    "page_layout_descr_file": "",
+    "plot_directory": ".",
+    "reuse_designators": true,
+    "space_save_all_events": true,
+    "spice_adjust_passive_values": false,
+    "spice_current_sheet_as_root": false,
+    "spice_external_command": "spice \"%I\"",
+    "spice_model_current_sheet_as_root": true,
+    "spice_save_all_currents": false,
+    "spice_save_all_dissipations": false,
+    "spice_save_all_voltages": false,
+    "subpart_first_id": 65,
+    "subpart_id_separator": 0,
+    "top_level_sheets": [
+      {
+        "filename": "dc-scm-breakout-board.kicad_sch",
+        "name": "dc-scm-breakout-board",
+        "uuid": "5d67ef28-5805-4f87-b722-2926dabf7f6e"
+      }
+    ],
+    "used_designators": "U8,U10,Q8-9,FB1-2,#PWR82,#PWR106,#PWR117,#PWR120,#PWR122-123,#PWR125-126,#PWR135-165,#PWR183-201,Y1,TP5,TP46-50,R75-80,R82,R85-86,R106-137,C16,C25-26,C33,C40-62,C81,D21-22,D27-29,J18,#FLG1,#FLG7-8,#FLG14-17,#FLG20,#FLG23-31,SW2",
+    "variants": []
+  },
+  "sheets": [
+    [
+      "5d67ef28-5805-4f87-b722-2926dabf7f6e",
+      "dc-scm-breakout-board"
+    ],
+    [
+      "f1ecdd24-c7ef-4765-8186-53d06f23944d",
+      "Peripherals"
+    ],
+    [
+      "6a40469a-13ae-4d69-8a2b-3c10ffcd9800",
+      "Power"
+    ],
+    [
+      "7035b665-f2d3-47c4-a20e-44bf27c423fc",
+      "PCIE REFCLK mux"
+    ],
+    [
+      "bae8cef5-57a9-4ec0-acbe-6dac48c5cdf5",
+      "DC-SCM 2.1 connector"
+    ],
+    [
+      "07ab1158-ddfb-42f0-9fa7-f1beb51ab908",
+      "USBs and FTDI"
+    ],
+    [
+      "92b60d6e-26d5-4bc0-84f3-a50a27571d9f",
+      "PCIE"
+    ]
+  ],
+  "text_variables": {},
+  "tuning_profiles": {
+    "meta": {
+      "version": 0
+    },
+    "tuning_profiles_impedance_geometric": []
+  }
+}
